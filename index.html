@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlissDEPT · Home redesign · 3 directions</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/css/base.css">
+<style>
+  body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; overflow-x: hidden; }
+  .bg { position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(60% 50% at 50% 0%, color-mix(in srgb, var(--red) 38%, transparent), transparent 70%), var(--bg); }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 22px clamp(18px, 4vw, 48px); }
+  main { flex: 1; padding: 10px clamp(18px, 4vw, 48px) 110px; }
+  h1 { font-size: clamp(56px, 11vw, 168px); margin: 18px 0 8px; }
+  h1 em { font-style: normal; color: var(--red); }
+  .lead { max-width: 620px; color: var(--text-2); font-size: 18px; margin: 0 0 40px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { position: relative; border-radius: var(--r-xl); padding: 14px; display: flex; flex-direction: column; gap: 16px; transition: transform .6s var(--ease-out); }
+  .card:hover { transform: translateY(-6px); }
+  .card .shot { aspect-ratio: 4 / 3.3; border-radius: calc(var(--r-xl) - 10px); overflow: hidden; position: relative; display: grid; place-items: center; }
+  .card .shot img { width: 72%; filter: drop-shadow(0 30px 30px rgba(0,0,0,.35)); transition: transform .8s var(--ease-out); }
+  .card:hover .shot img { transform: translateY(-8px) rotate(-2deg) scale(1.03); }
+  .card .n { position: absolute; top: 14px; left: 16px; font-family: var(--font-display); font-weight: 700; font-size: 15px; letter-spacing: .2em; color: #fff; mix-blend-mode: difference; }
+  .card h2 { margin: 0 6px; font-family: var(--font-display); font-size: 44px; line-height: .9; text-transform: uppercase; }
+  .card p { margin: 0 6px; color: var(--text-2); font-size: 15px; }
+  .card .row { display: flex; gap: 8px; margin: 0 6px 6px; flex-wrap: wrap; }
+  .s1 { background: radial-gradient(70% 70% at 50% 40%, #E9C46A, #C99A2E 60%, #7A5713); }
+  .s2 { background: linear-gradient(180deg, #8DB0CF, #CDB68A); }
+  .s3 { background: #0E0D0D; background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px); background-size: 28px 28px; }
+  .note { margin-top: 34px; color: var(--muted); font-size: 13px; max-width: 760px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<header>
+  <span data-logo></span>
+  <button class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch light or dark"></button>
+</header>
+<main>
+  <div class="eyebrow">Home page redesign · prototype · December 2026</div>
+  <h1 class="display">Three ways to<br><em>own your joy</em></h1>
+  <p class="lead">Three directions for the BlissDEPT home page, built with the real products, prices and sizes. Every direction has a light and a dark version (switch at the top or in the bar at the bottom of each page).</p>
+  <div class="grid">
+    <a class="card glass" href="v1.html">
+      <div class="shot s1"><span class="n">A</span><img data-cut="hell-lost" alt=""></div>
+      <h2>Halo</h2>
+      <p>Glass and colour. The hoodie floats in 3D, turns as you scroll, and the whole stage takes the colour of the piece you pick.</p>
+      <div class="row"><span class="btn btn-sm btn-glass">Open direction A</span></div>
+    </a>
+    <a class="card glass" href="v2.html">
+      <div class="shot s2"><span class="n">B</span><img data-cut="pasion-heart" alt=""></div>
+      <h2>Scripture</h2>
+      <p>Editorial. Giant type behind the clothes, glass controls on top, a 3D logo badge that travels down the page with you.</p>
+      <div class="row"><span class="btn btn-sm btn-glass">Open direction B</span></div>
+    </a>
+    <a class="card glass" href="v3.html">
+      <div class="shot s3"><span class="n">C</span><img data-cut="talk-to-jesus-t-shirt" alt=""></div>
+      <h2>Department</h2>
+      <p>Technical. A clean grid, the hoodie taken apart layer by layer in 3D, and a fitting room that tells you your size.</p>
+      <div class="row"><span class="btn btn-sm btn-glass">Open direction C</span></div>
+    </a>
+  </div>
+  <p class="note">Prototype notes: products, photos, prices and stock come from bliss-dept.com (read 3 December 2026). Checkout opens the real store's cart. The logo is a placeholder redraw until we get the original file.</p>
+</main>
+<script src="data/products.js"></script>
+<script src="assets/js/shop.js"></script>
+<script>
+  document.querySelectorAll('[data-cut]').forEach(async (im) => {
+    const p = Bliss.byHandle(im.dataset.cut);
+    im.src = await Bliss.cutoutURL(p.images[p.packshot].src, 700);
+  });
+</script>
+</body>
+</html>

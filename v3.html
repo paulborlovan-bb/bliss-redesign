@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BlissDEPT · Direction C · Department</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/v3.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<a class="skip mono" href="#main">Skip to content</a>
+
+<!-- ============ HUD HEADER ============ -->
+<header class="hud" data-hud>
+  <div class="hud-l">
+    <a href="#top" class="brand" aria-label="BlissDEPT home"><span data-logo></span></a>
+    <span class="mono dim hud-tag">DEPT. 01 <i>—</i> OWN YOUR JOY</span>
+  </div>
+  <nav class="hud-nav mono" aria-label="Main">
+    <a href="#anatomy"><span>01</span>Anatomy</a>
+    <a href="#collections"><span>02</span>Collections</a>
+    <a href="#fitting"><span>03</span>Fitting room</a>
+    <a href="#need"><span>04</span>Need to know</a>
+  </nav>
+  <div class="hud-r">
+    <span class="mono dim clock" data-clock aria-hidden="true">LOCAL 00:00:00</span>
+    <button class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch light or dark"></button>
+    <button class="icon-btn" data-cart-open data-icon="bag" aria-label="Open bag"><span class="count-badge" data-cart-count>0</span></button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO · DETAILS MATTER ============ -->
+<section class="hero" id="top" aria-label="Details matter">
+  <div class="grid-bg" aria-hidden="true"></div>
+  <i class="cross c-tl" aria-hidden="true"></i><i class="cross c-tr" aria-hidden="true"></i><i class="cross c-bl" aria-hidden="true"></i><i class="cross c-br" aria-hidden="true"></i>
+
+  <div class="hero-left">
+    <div class="mono dim hero-meta"><span class="red">[00]</span> SIGNATURE COLLECTION <i>/</i> <span data-count-black>04</span> PIECES</div>
+    <h1 class="display hero-title" data-split><span>Details</span><span>matter<em>.</em></span></h1>
+    <p class="hero-lead">Heavy cotton, garment dyed, printed with what we believe. Pick a piece and look closer.</p>
+    <div class="tabs mono" role="tablist" aria-label="Choose a piece" data-tabs></div>
+  </div>
+
+  <div class="stage" data-stage>
+    <div class="stage-glow" aria-hidden="true"></div>
+    <svg class="ring" viewBox="0 0 400 400" aria-hidden="true">
+      <circle cx="200" cy="200" r="196" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 7"/>
+      <circle cx="200" cy="200" r="170" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/>
+      <path d="M200 0v18M200 382v18M0 200h18M382 200h18" stroke="currentColor" stroke-width="1.4"/>
+    </svg>
+    <div class="garment-wrap" data-garment-wrap>
+      <img class="garment" data-garment alt="">
+      <img class="garment xray" data-garment-xray alt="" aria-hidden="true">
+      <div class="scan" aria-hidden="true"></div>
+    </div>
+    <svg class="leaders" data-leaders aria-hidden="true"></svg>
+    <div class="callouts" data-callouts></div>
+    <div class="stage-coords mono dim" data-coords aria-hidden="true">X 0.500 · Y 0.420 · Z 0.000</div>
+  </div>
+
+  <aside class="buy glass" aria-label="Selected piece" data-buy>
+    <div class="buy-top">
+      <span class="mono dim" data-buy-kind>HOODIE · OVERSIZED</span>
+      <span class="status mono" data-buy-status>IN STOCK</span>
+    </div>
+    <h2 class="display buy-title" data-buy-title>Hell Lost Hoodie</h2>
+    <p class="buy-short" data-buy-short></p>
+    <div class="buy-price" data-buy-price>259 RON</div>
+    <div class="buy-sizes">
+      <div class="mono dim buy-label">SELECT SIZE</div>
+      <div class="sizes" data-buy-sizes></div>
+    </div>
+    <button class="btn btn-red buy-add" data-buy-add>Add to bag</button>
+    <button class="buy-more mono" data-buy-quick>View all photos <span data-icon="arrow"></span></button>
+  </aside>
+
+  <div class="hero-foot mono dim" aria-hidden="true">
+    <span>MATERIAL <b data-foot-mat>—</b></span>
+    <span>COMPOSITION <b>100% COTTON</b></span>
+    <span>FINISH <b>GARMENT DYED · PRE-SHRUNK</b></span>
+    <span class="scroll-cue">SCROLL <i></i></span>
+  </div>
+</section>
+
+<div class="ticker mono" aria-hidden="true"><div class="ticker-track" data-ticker></div></div>
+
+<!-- ============ ANATOMY · EXPLODED VIEW ============ -->
+<section class="anatomy" id="anatomy" aria-label="Anatomy of the piece">
+  <div class="anatomy-pin" data-anatomy-pin>
+    <div class="grid-bg" aria-hidden="true"></div>
+    <div class="anatomy-copy">
+      <div class="mono dim"><span class="red">[01]</span> ANATOMY <i>/</i> <span data-anat-name>HELL LOST</span></div>
+      <h2 class="display sec-title" data-split>Built heavy.<br>Made to last.</h2>
+      <p class="anatomy-lead">One piece, taken apart. Every layer is something you can feel when you put it on.</p>
+      <ol class="layers mono" data-layers></ol>
+    </div>
+    <div class="anatomy-stage" data-anat-stage>
+      <canvas class="anat-canvas" data-anat-canvas aria-label="3D exploded view of the piece" role="img"></canvas>
+      <div class="anat-labels" data-anat-labels aria-hidden="true"></div>
+      <div class="anat-hud mono dim" aria-hidden="true">
+        <span>VIEW <b data-anat-view>FRONT</b></span>
+        <span>SEPARATION <b data-anat-sep>000%</b></span>
+      </div>
+      <i class="cross c-tl" aria-hidden="true"></i><i class="cross c-tr" aria-hidden="true"></i><i class="cross c-bl" aria-hidden="true"></i><i class="cross c-br" aria-hidden="true"></i>
+      <div class="anat-fallback mono dim" data-anat-fallback hidden>3D view needs WebGL.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COLLECTIONS ============ -->
+<section class="collections" id="collections" aria-label="Collections">
+  <div class="sec-head">
+    <div class="mono dim"><span class="red">[02]</span> CATALOGUE <i>/</i> <span data-total>10</span> PIECES</div>
+    <h2 class="display sec-title" data-split>Collections.</h2>
+  </div>
+  <div class="cat-row" data-cats role="tablist" aria-label="Filter by collection"></div>
+
+  <div class="hanger-head">
+    <div>
+      <h3 class="display hanger-title">On a hanger</h3>
+      <span class="mono dim" data-hanger-count>10 PIECES</span>
+    </div>
+    <div class="hanger-nav">
+      <button class="icon-btn" data-hanger-prev data-icon="arrowL" aria-label="Scroll back"></button>
+      <button class="icon-btn" data-hanger-next data-icon="arrow" aria-label="Scroll forward"></button>
+    </div>
+  </div>
+  <div class="hanger" data-hanger data-lenis-prevent-wheel></div>
+</section>
+
+<!-- ============ FITTING ROOM ============ -->
+<section class="fitting" id="fitting" aria-label="Fitting room">
+  <div class="sec-head">
+    <div class="mono dim"><span class="red">[03]</span> FITTING ROOM <i>/</i> SIZE GUIDE</div>
+    <h2 class="display sec-title" data-split>Find your fit.</h2>
+  </div>
+  <div class="fit-grid">
+    <div class="fit-photo glass" data-fit-photo>
+      <div class="fit-frame" data-fit-frame>
+        <img data-fit-img alt="Model wearing the Hell Lost Hoodie">
+        <div class="hotspots" data-hotspots></div>
+        <div class="lens" data-lens aria-hidden="true"></div>
+      </div>
+      <div class="fit-photo-bar mono">
+        <span class="dim"><span class="hover-only">HOVER TO ZOOM · </span>TAP THE DOTS</span>
+        <span data-fit-name>HELL LOST HOODIE</span>
+      </div>
+      <div class="hs-note glass-strong" data-hs-note role="status" hidden></div>
+    </div>
+
+    <div class="fit-side">
+      <form class="panel glass" data-finder autocomplete="off">
+        <div class="panel-head">
+          <h3>Your parameters</h3>
+          <span class="mono dim">GUIDE ONLY</span>
+        </div>
+        <div class="params">
+          <label class="param"><span class="mono dim">HEIGHT</span><input type="number" inputmode="numeric" min="140" max="215" value="180" data-p-height aria-label="Height in centimetres"><em>cm</em></label>
+          <label class="param"><span class="mono dim">CHEST</span><input type="number" inputmode="numeric" min="70" max="150" value="100" data-p-chest aria-label="Chest in centimetres"><em>cm</em></label>
+        </div>
+        <div class="fitpref" role="radiogroup" aria-label="How do you like it">
+          <span class="mono dim">I LIKE IT</span>
+          <div class="seg">
+            <button type="button" role="radio" aria-checked="true" data-pref="regular">As designed</button>
+            <button type="button" role="radio" aria-checked="false" data-pref="roomy">Extra roomy</button>
+          </div>
+        </div>
+        <button class="btn btn-red confirm" type="submit">Confirm</button>
+        <div class="result" data-result aria-live="polite">
+          <div class="result-size"><span class="mono dim">YOUR SIZE</span><b data-rec>—</b></div>
+          <p data-rec-why>Enter your height and chest, then confirm.</p>
+        </div>
+      </form>
+
+      <div class="panel glass wearing" data-wearing>
+        <div class="panel-head">
+          <h3>You are wearing</h3>
+          <span class="mono dim" data-wear-count>2 PIECES</span>
+        </div>
+        <div class="wear-rows" data-wear-rows></div>
+        <div class="wear-foot">
+          <div><span class="mono dim">TOTAL</span><b data-wear-total>0 RON</b></div>
+          <button class="btn btn-red" data-wear-add>Add both to bag</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEED TO KNOW ============ -->
+<section class="need" id="need" aria-label="Need to know">
+  <div class="sec-head">
+    <div class="mono dim"><span class="red">[04]</span> SUPPORT <i>/</i> FAQ</div>
+    <h2 class="display sec-title" data-split>Need to know.</h2>
+  </div>
+  <div class="need-grid">
+    <p class="need-lead">Short answers to the questions people ask before they order. <span class="mono placeholder-tag">PLACEHOLDER TEXT · FROM THE STORE'S POLICIES</span></p>
+    <div class="accs">
+      <details class="acc glass" open>
+        <summary><span class="mono red">01</span><b>Shipping</b><i aria-hidden="true"></i></summary>
+        <div class="acc-body"><p>Text from the store's shipping policy goes here: where we ship, how long it takes and how to track an order.</p></div>
+      </details>
+      <details class="acc glass">
+        <summary><span class="mono red">02</span><b>Returns</b><i aria-hidden="true"></i></summary>
+        <div class="acc-body"><p>Text from the store's return policy goes here: how to send a piece back and when the money comes back.</p></div>
+      </details>
+      <details class="acc glass">
+        <summary><span class="mono red">03</span><b>Care</b><i aria-hidden="true"></i></summary>
+        <div class="acc-body"><p>Text from the brand's care guide goes here. Every piece is garment dyed and pre-shrunk, so it keeps its fit from the first wear.</p></div>
+      </details>
+      <details class="acc glass">
+        <summary><span class="mono red">04</span><b>Sizing</b><i aria-hidden="true"></i></summary>
+        <div class="acc-body"><p>Most pieces have our signature oversized fit. The Church Half Zip Hoodie runs small. Measurements from the brand's size chart go here.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="foot-top">
+    <div class="foot-col">
+      <span data-logo></span>
+      <p>Christian streetwear. Own your joy.<br><span class="dim">“Rejoice in the Lord always.” Philippians 4:4</span></p>
+    </div>
+    <div class="foot-col mono">
+      <span class="dim">[SHOP]</span>
+      <a href="#collections">Hoodies</a><a href="#collections">T-Shirts</a><a href="#collections">Crewneck</a>
+    </div>
+    <div class="foot-col mono">
+      <span class="dim">[INFO]</span>
+      <a href="#need">Shipping</a><a href="#need">Returns</a><a href="#fitting">Size guide</a>
+    </div>
+    <div class="foot-col mono">
+      <span class="dim">[CONTACT]</span>
+      <a href="https://www.bliss-dept.com" target="_blank" rel="noopener">bliss-dept.com</a><a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+  <div class="foot-word display" aria-hidden="true">Bliss Dept.</div>
+  <div class="foot-bar mono dim">
+    <span>© 2026 BLISSDEPT</span><span>PRICES IN RON</span><span>PROTOTYPE · DIRECTION C</span>
+  </div>
+</footer>
+
+<nav class="proto-bar glass-strong" aria-label="Prototype"><a href="index.html">All</a><a href="v1.html">A · Halo</a><a href="v2.html">B · Scripture</a><a href="v3.html" aria-current="page">C · Department</a><span class="sep"></span><button class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch light or dark"></button></nav>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script src="data/products.js"></script>
+<script src="assets/js/shop.js"></script>
+<script src="assets/js/v3.js"></script>
+<script type="module" src="assets/js/v3-anatomy.js"></script>
+</body>
+</html>

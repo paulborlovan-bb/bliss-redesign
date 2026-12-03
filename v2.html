@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlissDEPT · B · Scripture</title>
+<meta name="description" content="BlissDEPT home page redesign, direction B: Scripture. Prototype.">
+<meta name="robots" content="noindex">
+<script>/* apply ?theme= or the saved theme before first paint (shop.js does the same later; this avoids a dark flash) */
+(function () { var t = new URLSearchParams(location.search).get('theme'); try { t = t || localStorage.getItem('bliss-theme'); } catch (e) {} if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); })();</script>
+<link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/v2.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div class="page-tint" aria-hidden="true"></div>
+
+<header class="hdr">
+  <a class="hdr-logo glass" href="#top" aria-label="BlissDEPT home"><span data-logo></span></a>
+  <nav class="hdr-nav glass" aria-label="Main">
+    <a href="#top" aria-current="true">New</a>
+    <a href="#shop" data-filter-link="Hoodie">Hoodies</a>
+    <a href="#shop" data-filter-link="T-Shirt">Tees</a>
+    <a href="#life">Lookbook</a>
+    <a href="#word">Story</a>
+  </nav>
+  <div class="hdr-actions">
+    <button class="icon-btn" data-icon="search" data-search aria-label="Search products"></button>
+    <button class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch light or dark"></button>
+    <button class="icon-btn" data-icon="bag" data-cart-open aria-label="Open bag"><span class="count-badge" data-cart-count>0</span></button>
+  </div>
+</header>
+
+<main id="top">
+  <h1 class="sr-only">BlissDEPT. Christian streetwear from Romania. Own your joy.</h1>
+
+  <!-- 1 · HERO: giant name behind, cut-out in the middle, outline name in front, glass controls on top -->
+  <section class="hero" id="hero" aria-label="Featured pieces">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-word back" aria-hidden="true"><span class="w"></span></div>
+    <div class="hero-figure" aria-hidden="true"><img class="hero-img" alt="" decoding="async"></div>
+    <div class="hero-word front" aria-hidden="true"><span class="w"></span></div>
+    <span class="hero-badge-anchor" aria-hidden="true"></span>
+
+    <div class="hero-rail glass" role="tablist" aria-label="Choose a piece" aria-orientation="vertical">
+      <button class="rail-arrow" data-step="-1" aria-label="Previous piece"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></button>
+      <div class="rail-list"></div>
+      <button class="rail-arrow" data-step="1" aria-label="Next piece"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+    </div>
+
+    <aside class="hero-card glass-strong" aria-live="polite">
+      <div class="hc-swap">
+        <div class="eyebrow"><span data-hc="kind"></span> · <span data-hc="fit"></span> fit</div>
+        <h2 class="hc-title display" data-hc="title"></h2>
+        <p class="hc-short" data-hc="short"></p>
+        <div class="hc-pills"><span class="pill pill-dark" data-hc="material"></span><span class="pill" data-hc="fitpill"></span></div>
+        <div class="hc-sizes">
+          <div class="hc-row"><span class="eyebrow">Size</span><span class="hc-stock" data-hc="stock"></span></div>
+          <div class="sizes" data-hc="sizes"></div>
+        </div>
+      </div>
+      <div class="hc-buy">
+        <div class="hc-price" data-hc="price"></div>
+        <button class="btn btn-red" data-hc="buy">Add to bag</button>
+      </div>
+      <button class="hc-more" data-hc="more">Photos and details</button>
+    </aside>
+
+    <div class="hero-foot">
+      <div class="hf-left"><span class="eyebrow">new · collection</span><strong><span data-hc="idx">01</span> / 04</strong></div>
+      <div class="hf-scroll" aria-hidden="true"><i></i><span>Scroll</span></div>
+    </div>
+  </section>
+
+  <!-- 2 · THE OVAL: the 3D badge travels here, spins, then lands on the real embroidered patch -->
+  <section class="promise" id="promise" aria-label="The oval patch">
+    <div class="pr-stage">
+      <div class="pr-glow" aria-hidden="true"></div>
+      <div class="pr-step s1">
+        <span class="display pr-big l1">It's not just</span>
+        <span class="eyebrow pr-mid-eyebrow">The oval</span>
+        <div class="pr-static-logo" data-logo aria-hidden="true"></div>
+        <span class="display pr-big l2">a logo.</span>
+        <h2 class="sr-only">It's not just a logo.</h2>
+      </div>
+      <div class="pr-step s2">
+        <h2 class="display pr-mid">It's a<br><em>promise.</em></h2>
+        <p>Every piece carries the oval. A small reminder, stitched on, that joy is something you choose every day.</p>
+      </div>
+      <div class="pr-step s3">
+        <div class="pr-copy">
+          <h2 class="display pr-mid">It's<br>wearable.</h2>
+          <p>The embroidered oval patch on the Church Half Zip Hoodie.</p>
+          <div class="pr-prod glass">
+            <img data-pr="thumb" alt="">
+            <div><strong data-pr="title"></strong><span data-pr="price"></span></div>
+            <button class="btn btn-sm btn-red" data-pr="quick">Shop it</button>
+          </div>
+        </div>
+        <figure class="pr-photo">
+          <img data-pr="photo" alt="The red oval BlissDEPT patch embroidered on the charcoal half zip hoodie">
+          <span class="patch-marker" aria-hidden="true"></span>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · LOOKBOOK: pinned, slides sideways while you scroll down -->
+  <section class="life" id="life" aria-label="Life lately lookbook">
+    <div class="life-pin">
+      <div class="life-track">
+        <div class="life-head">
+          <span class="eyebrow">Lookbook</span>
+          <h2 class="display">Life<br>lately</h2>
+          <p>Garment-dyed tees and heavy fleece, worn in the wheat fields, on the road and around the table.</p>
+          <div class="life-progress" aria-hidden="true"><i></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · SHOP -->
+  <section class="shop" id="shop" aria-label="Shop all pieces">
+    <div class="shop-head">
+      <div data-reveal>
+        <span class="eyebrow">All pieces · <span data-shop-count></span></span>
+        <h2 class="display">Shop the drop</h2>
+      </div>
+      <div class="shop-tools" data-reveal>
+        <div class="filters glass" role="tablist" aria-label="Filter by type">
+          <button role="tab" aria-selected="true" data-filter="all">All</button>
+          <button role="tab" aria-selected="false" data-filter="Hoodie">Hoodies</button>
+          <button role="tab" aria-selected="false" data-filter="T-Shirt">Tees</button>
+          <button role="tab" aria-selected="false" data-filter="Crewneck">Crewneck</button>
+        </div>
+        <label class="search glass"><span data-icon="search"></span><span class="sr-only">Search</span><input type="search" placeholder="Search" data-search-input autocomplete="off"></label>
+      </div>
+    </div>
+    <div class="grid" data-grid></div>
+    <p class="grid-empty" data-empty hidden>Nothing with that name yet.</p>
+  </section>
+
+  <!-- 5 · THE WORD -->
+  <section class="word" id="word" aria-label="Own your joy">
+    <div class="word-ring" aria-hidden="true"></div>
+    <span class="eyebrow">Philippians 4:4</span>
+    <blockquote class="display word-quote" data-split>Rejoice in the Lord <em>always.</em></blockquote>
+    <p class="word-text" data-reveal>Joy isn't passive, it's intentional. Even in difficult seasons, we are invited to choose trust over fear, faith over doubt, and joy over despair.</p>
+    <a class="btn btn-glass" href="#shop" data-reveal>Choose joy</a>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="marquee" aria-hidden="true"><div class="mq-track"><span>Own your joy ·</span><span>Own your joy ·</span><span>Own your joy ·</span><span>Own your joy ·</span></div></div>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <span data-logo></span>
+      <p>Christian streetwear. Made to be worn, made to be said out loud.</p>
+    </div>
+    <nav aria-label="Shop">
+      <span class="eyebrow">Shop</span>
+      <a href="#shop" data-filter-link="Hoodie">Hoodies</a>
+      <a href="#shop" data-filter-link="T-Shirt">T-shirts</a>
+      <a href="#shop" data-filter-link="Crewneck">Crewneck</a>
+    </nav>
+    <nav aria-label="Help">
+      <span class="eyebrow">Help</span>
+      <a href="https://www.bliss-dept.com/" target="_blank" rel="noopener">Current shop</a>
+      <a href="https://www.bliss-dept.com/account" target="_blank" rel="noopener">Account</a>
+      <a href="#top">Back to top</a>
+    </nav>
+    <form class="foot-join" data-join>
+      <span class="eyebrow">The drop list</span>
+      <p>Hear about the next drop first.</p>
+      <label class="join glass"><span class="sr-only">Email</span><input type="email" required placeholder="Your email" autocomplete="email"><button class="btn btn-sm btn-red" type="submit">Join</button></label>
+    </form>
+  </div>
+  <div class="foot-base"><span>© 2026 BlissDEPT</span><span>Prototype · direction B · Scripture</span></div>
+</footer>
+
+<canvas class="badge-canvas" aria-hidden="true"></canvas>
+
+<nav class="proto-bar glass-strong" aria-label="Prototype"><a href="index.html">All</a><a href="v1.html">A · Halo</a><a href="v2.html" aria-current="page">B · Scripture</a><a href="v3.html">C · Department</a><span class="sep"></span><button class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch light or dark"></button></nav>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script src="data/products.js"></script>
+<script src="assets/js/shop.js"></script>
+<script type="module" src="assets/js/v2.js"></script>
+</body>
+</html>

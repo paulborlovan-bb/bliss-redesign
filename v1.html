@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BlissDEPT · Own your joy · Direction A · Halo</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/v1.css">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+</head>
+<body class="v1">
+<canvas class="gl" aria-hidden="true"></canvas>
+
+<header class="hdr" data-hdr>
+  <a class="hdr-logo" href="#top" data-logo aria-label="BlissDEPT home"></a>
+  <nav class="hdr-nav glass" aria-label="Main" data-nav>
+    <span class="nav-pill" aria-hidden="true"></span>
+    <a href="#top" data-nav-link="top">New</a>
+    <a href="#collection" data-nav-link="Hoodie" data-filter-link="Hoodie">Hoodies</a>
+    <a href="#collection" data-nav-link="T-Shirt" data-filter-link="T-Shirt">Tees</a>
+    <a href="#drop" data-nav-link="drop">Drop</a>
+    <a href="#story" data-nav-link="story">Story</a>
+  </nav>
+  <div class="hdr-actions">
+    <div class="search" data-search>
+      <button class="icon-btn" data-icon="search" aria-label="Search" aria-expanded="false" data-search-btn></button>
+      <div class="search-pop glass-strong" role="dialog" aria-label="Search products">
+        <input type="search" placeholder="Search hoodies, tees…" aria-label="Search products" data-search-input>
+        <div class="search-list" data-search-list></div>
+      </div>
+    </div>
+    <button class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch light or dark"></button>
+    <button class="icon-btn" data-cart-open data-icon="bag" aria-label="Open bag"><span class="count-badge" data-cart-count>0</span></button>
+    <button class="icon-btn menu-btn" data-icon="menu" aria-label="Menu" aria-expanded="false" data-menu-btn></button>
+  </div>
+  <div class="menu-sheet glass-strong" data-menu>
+    <a href="#top">New</a><a href="#collection" data-filter-link="Hoodie">Hoodies</a><a href="#collection" data-filter-link="T-Shirt">Tees</a><a href="#drop">Drop</a><a href="#story">Story</a>
+  </div>
+</header>
+
+<main>
+  <!-- 1 · HERO STAGE -->
+  <section class="hero" id="top" aria-label="New pieces">
+    <div class="stage" data-stage>
+      <div class="stage-bg" aria-hidden="true"><div class="halo"></div><div class="halo-glow"></div><div class="grain"></div></div>
+      <div class="stage-word display" aria-hidden="true" data-word></div>
+      <div class="stage-anchor" data-anchor-hero aria-hidden="true"></div>
+
+      <div class="hero-copy">
+        <div class="eyebrow hero-eyebrow"><span class="live-dot"></span>Own your joy · <span data-kind>Hoodie</span></div>
+        <h1 class="display hero-title" data-title>Hell Lost Hoodie</h1>
+        <p class="hero-short" data-short></p>
+        <div class="hero-price"><span data-price></span><span class="tag" data-stock></span></div>
+        <div class="hero-actions">
+          <a class="btn btn-glass" href="#collection">Shop all 10 pieces</a>
+          <button class="btn btn-glass btn-icon-only" data-hero-quick aria-label="Product details" data-icon="plus"></button>
+        </div>
+      </div>
+
+      <aside class="buy-card glass" aria-label="Choose your size">
+        <div class="buy-photo"><img data-buyimg alt=""></div>
+        <div class="buy-top">
+          <div><div class="eyebrow">Choose your size</div><div class="buy-name" data-buyname></div></div>
+          <div class="buy-price" data-buyprice></div>
+        </div>
+        <div class="sizes buy-sizes" data-sizes></div>
+        <button class="btn btn-red buy-add" data-buyadd>Add to bag</button>
+        <div class="buy-meta" data-buymeta></div>
+      </aside>
+
+      <nav class="rail glass" aria-label="Pick a piece" data-rail></nav>
+
+      <form class="notify glass" data-notify>
+        <span class="live-dot"></span>
+        <label for="notify-email">Next drop — get notified</label>
+        <input id="notify-email" type="email" placeholder="Your email" autocomplete="email" required>
+        <button class="btn btn-sm" type="submit">Notify me</button>
+      </form>
+
+      <a class="scroll-cue" href="#turn" aria-label="Scroll down"><span>Scroll</span><i></i></a>
+    </div>
+  </section>
+
+  <!-- 2 · TURN IT AROUND -->
+  <section class="turn" id="turn" aria-label="Made heavy">
+    <div class="turn-bg" aria-hidden="true"><div class="turn-glow"></div><div class="turn-ring"></div></div>
+    <div class="turn-pin">
+      <div class="turn-head">
+        <div class="eyebrow">Made heavy · made to last</div>
+        <h2 class="display">Turn it<br>around.</h2>
+        <p data-turn-lead></p>
+      </div>
+      <div class="turn-anchor" data-anchor-turn aria-hidden="true"></div>
+      <svg class="turn-lines" aria-hidden="true" data-lines></svg>
+      <ol class="callouts" data-callouts></ol>
+      <div class="turn-foot glass" data-turn-foot>
+        <div class="tf-name"><span data-tf-name></span><small data-tf-price></small></div>
+        <button class="btn btn-red btn-sm" data-tf-add>Add to bag</button>
+      </div>
+      <div class="turn-count display" aria-hidden="true"><span data-turn-step>01</span><small>/04</small></div>
+    </div>
+  </section>
+
+  <!-- 3 · THE COLLECTION ARC -->
+  <section class="collection" id="collection" aria-label="The collection">
+    <div class="col-pin">
+      <div class="col-head">
+        <div class="eyebrow">The collection</div>
+        <h2 class="display">Ten pieces. One message.</h2>
+        <div class="filters glass" role="tablist" aria-label="Filter" data-filters>
+          <span class="filter-pill" aria-hidden="true"></span>
+          <button role="tab" aria-selected="true" data-filter="all">All</button>
+          <button role="tab" aria-selected="false" data-filter="Hoodie">Hoodies</button>
+          <button role="tab" aria-selected="false" data-filter="T-Shirt">Tees</button>
+          <button role="tab" aria-selected="false" data-filter="Crewneck">Crewneck</button>
+        </div>
+      </div>
+      <div class="orb" aria-hidden="true"><div class="orb-core"></div><div class="orb-ring"></div></div>
+      <div class="arc" data-arc aria-roledescription="carousel"></div>
+      <button class="arc-nav prev display" data-arc-prev aria-label="Previous piece"><span data-icon="arrowL"></span>Prev</button>
+      <button class="arc-nav next display" data-arc-next aria-label="Next piece">Next<span data-icon="arrow"></span></button>
+      <div class="arc-label" data-arc-label aria-live="polite">
+        <div class="al-kind eyebrow" data-al-kind></div>
+        <div class="al-title display" data-al-title></div>
+        <div class="al-row"><span data-al-price></span><button class="icon-btn al-plus" data-al-plus data-icon="plus" aria-label="Open this piece"></button></div>
+      </div>
+      <div class="arc-hint eyebrow">Drag · scroll · or use the arrows</div>
+    </div>
+  </section>
+
+  <!-- 4 · STORY -->
+  <section class="story" id="story" aria-label="Story">
+    <div class="story-grid" data-story></div>
+    <div class="scripture">
+      <div class="eyebrow">Own your joy</div>
+      <p class="display verse" data-verse>“Rejoice in the Lord always.”</p>
+      <div class="ref">Philippians 4:4</div>
+      <p class="verse-body">Joy isn’t passive, it’s intentional. Even in difficult seasons, we are invited to choose trust over fear, faith over doubt, and joy over despair.</p>
+    </div>
+  </section>
+
+  <!-- 5 · NEWSLETTER -->
+  <section class="news" id="drop" aria-label="Next drop">
+    <div class="news-card">
+      <div class="news-bg" aria-hidden="true"></div>
+      <div class="news-in">
+        <div class="eyebrow">Next drop</div>
+        <h2 class="display">Be first.<br>Not last.</h2>
+        <p>Drops are small and go fast. Leave your email and we’ll tell you the moment the next one opens.</p>
+        <form class="news-form glass" data-notify>
+          <input type="email" placeholder="Your email" aria-label="Your email" autocomplete="email" required>
+          <button class="btn btn-red" type="submit">Notify me</button>
+        </form>
+      </div>
+      <div class="news-stack" data-news-stack aria-hidden="true"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="ftr-top">
+    <div class="ftr-brand"><span data-logo></span><p>Christian streetwear. Own your joy.</p></div>
+    <nav><b>Shop</b><a href="#collection" data-filter-link="Hoodie">Hoodies</a><a href="#collection" data-filter-link="T-Shirt">Tees</a><a href="#collection" data-filter-link="Crewneck">Crewneck</a></nav>
+    <nav><b>Help</b><a href="#">Shipping</a><a href="#">Returns</a><a href="#">Size guide</a><a href="#">Contact</a></nav>
+    <nav><b>Follow</b><a href="#">Instagram</a><a href="#">TikTok</a></nav>
+  </div>
+  <div class="ftr-word display" aria-hidden="true">Own your joy</div>
+  <div class="ftr-bottom"><span>© 2026 BlissDEPT</span><span>Prices in RON · Checkout by Shopify</span></div>
+</footer>
+
+<nav class="proto-bar glass-strong" aria-label="Prototype"><a href="index.html">All</a><a href="v1.html" aria-current="page">A · Halo</a><a href="v2.html">B · Scripture</a><a href="v3.html">C · Department</a><span class="sep"></span><button class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch light or dark"></button></nav>
+
+<script src="data/products.js"></script>
+<script src="assets/js/shop.js"></script>
+<script type="module" src="assets/js/v1.js"></script>
+</body>
+</html>
