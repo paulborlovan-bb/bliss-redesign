@@ -16,13 +16,31 @@ window.BLISS_PEOPLE = {
     'talk-to-jesus-t-shirt':        { people: [4, 2, 3, 1], flat: [0, 5, 6] },
   },
 
-  // Hero: the oval shows real people, the page takes the colour of what they wear.
+  // Cut-outs made with Apple Vision (subject lift) from the shop's own photos: assets/img/people/<file>.webp
+  // The tool lives in tools/cutout.m (see README).
+  cut: {
+    'crewneck-99-♥-1':              'crewneck-99-1__5',
+    'bliss-dept-patch-zip-hoodie':  'bliss-dept-patch-zip-hoodie__1',
+    'cu-cine-stai-la-masa-t-shirt': 'cu-cine-stai-la-masa-t-shirt__0',
+    'jesus-saves-t-shirt':          'jesus-saves-t-shirt__1',
+    'life-lately-t-shirt':          'life-lately-t-shirt__4',
+    'roada-duhului-t-shirt':        'roada-duhului-t-shirt__0',
+    'left-the-99':                  'left-the-99__3',
+    'pasion-heart':                 'pasion-heart__2',
+    'hell-lost':                    'hell-lost__2',
+    'talk-to-jesus-t-shirt':        'talk-to-jesus-t-shirt__2',
+  },
+  // Push a cut-out down into the bottom edge (photos cut off at a table).
+  sink: { 'crewneck-99-♥-1': '14%' },
+
+  // Hero: real people cut out, standing in front of the words; the page takes the colour of what they wear.
   moments: [
-    { h: 'life-lately-t-shirt',          i: 4,  who: 'Meli & Clau',  where: 'Sunday walk',   pos: '50% 38%' },
-    { h: 'crewneck-99-♥-1',              i: 6,  who: 'Around the table', where: 'Christmas eve', pos: '50% 30%' },
-    { h: 'jesus-saves-t-shirt',          i: 1,  who: 'In the wheat',  where: 'Summer',       pos: '50% 30%' },
-    { h: 'bliss-dept-patch-zip-hoodie',  i: 1,  who: 'In the woods',  where: 'Autumn',       pos: '50% 35%' },
-    { h: 'cu-cine-stai-la-masa-t-shirt', i: 16, who: 'Elias',         where: 'Family first', pos: '50% 35%' },
+    { h: 'life-lately-t-shirt',          who: 'Meli & Clau',      where: 'Sunday walk' },
+    { h: 'crewneck-99-♥-1',              who: 'Around the table', where: 'Christmas eve' },
+    { h: 'jesus-saves-t-shirt',          who: 'Out in the wheat', where: 'Summer' },
+    { h: 'bliss-dept-patch-zip-hoodie',  who: 'In the woods',     where: 'Autumn' },
+    { h: 'cu-cine-stai-la-masa-t-shirt', who: 'Elias',            where: 'Golden hour' },
+    { h: 'hell-lost',                    who: 'Hoodie season',    where: 'Heavy fleece' },
   ],
 
   // Home · "Built together" photo wall.

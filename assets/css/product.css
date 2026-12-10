@@ -56,11 +56,10 @@
   place-items: center;
   overflow: hidden;
   isolation: isolate;
-  background:
-    radial-gradient(45% 45% at 50% 50%, rgba(255, 255, 255, .4), transparent 70%),
-    linear-gradient(180deg, color-mix(in srgb, var(--accent) 30%, var(--bg)), color-mix(in srgb, var(--accent) 66%, var(--bg)));
 }
-[data-theme="dark"] .says { background: radial-gradient(45% 45% at 50% 50%, color-mix(in srgb, var(--accent) 40%, transparent), transparent 72%), linear-gradient(180deg, var(--bg), color-mix(in srgb, var(--accent) 26%, var(--bg))); }
+/* no background of its own: the page tone turns to the piece's colour while this band is in view */
+.says::before { content: ""; position: absolute; left: 50%; top: 50%; z-index: -2; width: min(1100px, 96vw); aspect-ratio: 1.35; border-radius: 50%; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(255, 255, 255, .45), rgba(255, 255, 255, 0)); }
+[data-theme="dark"] .says::before { background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 34%, transparent), transparent); }
 .says-word {
   position: absolute;
   left: 0;
@@ -83,6 +82,10 @@
 .says-oval.is-cut { width: min(34vw, 66svh * .7, 470px); border-radius: 0; overflow: visible; box-shadow: none; background: none; }
 .says-oval.is-cut img { object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 30px 40px rgba(40, 20, 10, .28)); }
 .says-oval.is-cut .ov-ring { display: none; }
+/* a real person cut out of the shop photo: stands on the bottom edge and fades into the page */
+.says-oval.is-person { position: absolute; left: 50%; bottom: 0; width: min(44vw, 640px); height: 88%; aspect-ratio: auto; transform: translateX(-50%); border-radius: 0; overflow: visible; box-shadow: none; background: none; -webkit-mask-image: linear-gradient(to top, transparent 0, #000 17%), linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to top, transparent 0, #000 17%), linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%); mask-composite: intersect; }
+.says-oval.is-person img { object-fit: contain; object-position: 50% 100%; transform: translateY(var(--sink, 0%)); filter: drop-shadow(0 26px 40px rgba(40, 20, 10, .16)); }
+.says-oval.is-person .ov-ring { display: none; }
 .says-copy { position: absolute; left: clamp(18px, 4vw, 56px); bottom: clamp(70px, 8vw, 90px); max-width: 360px; }
 .says-copy .eyebrow { color: var(--text-2); }
 .says-copy p { margin: 10px 0 0; font-size: clamp(30px, 3vw, 44px); line-height: .95; }

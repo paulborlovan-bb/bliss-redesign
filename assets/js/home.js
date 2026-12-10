@@ -6,25 +6,35 @@
   const $ = (s, r = document) => r.querySelector(s);
   const root = document.documentElement;
 
-  /* ---------- 1 · hero: people in the oval, page colour follows the piece ---------- */
-  const moments = PEOPLE.moments.map((m) => ({ ...m, p: B.byHandle(m.h) })).filter((m) => m.p);
-  const imgs = [...document.querySelectorAll('.ov-img')];
+  /* ---------- 1 · hero: real people cut out in front of the words, page colour follows what they wear ---------- */
+  const cutSrc = (h) => `assets/img/people/${PEOPLE.cut[h]}.webp`;
+  const moments = PEOPLE.moments.map((m) => ({ ...m, p: B.byHandle(m.h) })).filter((m) => m.p && PEOPLE.cut[m.h]);
+  const figs = [...document.querySelectorAll('.hero-figure .fig')];
   const dots = $('[data-dots]');
   const look = $('[data-look]');
   let cur = -1, layer = 0, timer = null, paused = false;
   const DURATION = 5600;
 
   dots.innerHTML = moments.map((m, i) => `<button role="tab" aria-label="${S.esc(m.who)}" aria-selected="false" data-i="${i}"><i></i></button>`).join('');
-  moments.forEach((m) => { const im = new Image(); im.src = B.img(m.p.images[m.i].src, 900); });
+  const preload = (i) => { const im = new Image(); im.src = cutSrc(moments[(i + moments.length) % moments.length].h); };
 
-  function show(i) {
-    if (i === cur) return;
-    cur = (i + moments.length) % moments.length;
+  function setAccent(c, instant) {
+    if (!instant) { root.style.setProperty('--accent', c); return; }
+    root.style.transition = 'none';
+    root.style.setProperty('--accent', c);
+    void root.offsetWidth;
+    root.style.transition = '';
+  }
+
+  function show(i, instant) {
+    const n = (i + moments.length) % moments.length;
+    if (n === cur) return;
+    cur = n;
     const m = moments[cur];
-    const next = imgs[layer ^ 1];
-    const prev = imgs[layer];
-    next.style.objectPosition = m.pos || '50% 40%';
+    const next = figs[layer ^ 1];
+    const prev = figs[layer];
     next.alt = `${m.who}, wearing the ${m.p.title}`;
+    next.style.setProperty('--sink', PEOPLE.sink[m.h] || '0%');
     let swapped = false;
     const swap = () => {
       if (swapped) return;
@@ -35,18 +45,18 @@
       layer ^= 1;
     };
     next.onload = swap;
-    next.src = B.img(m.p.images[m.i].src, 900);
+    next.src = cutSrc(m.h);
     if (next.complete && next.naturalWidth) swap();
-    root.style.setProperty('--accent', m.p.accent);
-    $('[data-who]').textContent = m.who;
-    $('[data-where]').textContent = m.where;
+    setAccent(m.p.accent, instant);
+    $('[data-who-where]').textContent = `${m.who} · ${m.where}`;
     const ph = S.photos(m.p);
     const thumb = ph.flat[0] || ph.people[0];
     $('[data-look-img]').src = B.img(thumb.src, 160);
     $('[data-look-name]').textContent = m.p.title;
     $('[data-look-price]').textContent = m.p.soldOut ? 'Sold out' : B.price(m.p.price);
     look.href = S.productURL(m.p);
-    dots.querySelectorAll('button').forEach((b, n) => b.setAttribute('aria-selected', n === cur));
+    dots.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-selected', k === cur));
+    preload(cur + 1);
     restart();
   }
   function restart() {
@@ -60,9 +70,9 @@
   const setPaused = (v) => { paused = v; dots.classList.toggle('paused', v); if (v) clearTimeout(timer); else restart(); };
   new IntersectionObserver(([e]) => setPaused(!e.isIntersecting)).observe(hero);
   document.addEventListener('visibilitychange', () => setPaused(document.hidden));
-  show(0);
+  show(0, true);
 
-  /* gentle depth: the oval and the words drift a little with the pointer */
+  /* gentle depth: the person and the words drift a little with the pointer */
   if (!B.reduced && matchMedia('(hover: hover)').matches) {
     hero.addEventListener('pointermove', (e) => {
       const r = hero.getBoundingClientRect();

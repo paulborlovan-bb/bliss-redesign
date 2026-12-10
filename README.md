@@ -4,11 +4,21 @@
 
 The client liked Halo (A) and Scripture (B). Round 2 merges them, puts people and the community first, and is calmer.
 
-- `home.html` · home: real people in the oval with giant words (Scripture), the page colour follows what they wear (Halo); new drop on people; "Who do you sit at the table with?"; "Built together" (photo wall, vote on the next design, join); the oval + Philippians 4:4
+- `home.html` · home: real people cut out of the shop photos, standing in front of giant words (Scripture), the page colour follows what they wear (Halo); new drop on people; "Who do you sit at the table with?"; "Built together" (photo wall, vote on the next design, join); the coin + Philippians 4:4
 - `collection.html` · collection (`?type=Hoodie`, `T-Shirt`, `Crewneck`): people-first cards, flat-photo switch, sort, community tile in the grid
 - `product.html?p=<handle>` · product: people-first gallery, size + fit note from the real description, details, shipping and returns from the live policy, "What it says", the family strip, related pieces, sticky add bar
 
-Shared: `assets/css/site.css` + `assets/js/site.js` (header, footer, card, reveals), `data/people.js` (which photos show people, hero moments, wall, example vote options).
+Shared: `assets/css/site.css` + `assets/js/site.js` (header, footer, card, reveals, page tone), `data/people.js` (which photos show people, cut-outs, hero moments, wall, example vote options).
+
+Page tone: sections carry `data-tone` (accent, base, warm, sand). The section crossing the middle of the screen sets the tone on `<html>`, and the whole page background eases to that colour, so sections have no edges or gradients of their own.
+
+Cut-outs: `assets/img/people/*.webp` are made from the shop's own photos with Apple Vision (subject lift), using `tools/cutout.m`:
+
+```
+clang -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk -fobjc-arc -framework Foundation -framework Vision -framework CoreImage -framework CoreVideo -framework CoreGraphics tools/cutout.m -o cutout
+./cutout photo.jpg out.png          # prints the box and whether the person touches the bottom or sides
+cwebp -q 80 -alpha_q 85 -m 6 -resize 0 1600 out.png -o assets/img/people/<handle>__<index>.webp
+```
 
 Open points: vote options are examples; names on photos (Meli, Clau, Elias) come from the photo file names (confirm with BlissDEPT); no Instagram link on the live shop, so the community uses #ownyourjoy.
 

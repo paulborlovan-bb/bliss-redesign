@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-tone="accent">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -19,16 +19,14 @@
 <main id="top">
   <h1 class="sr-only">BlissDEPT. Christian streetwear from Romania. Own your joy.</h1>
 
-  <!-- 1 · HERO: real people in the oval, giant words behind and in front, the colour follows what they wear -->
-  <section class="hero" aria-label="Own your joy">
-    <div class="hero-bg" aria-hidden="true"><div class="halo"></div></div>
-    <div class="hero-word back display" aria-hidden="true">Own your joy</div>
-    <figure class="oval" data-oval>
-      <img class="ov-img" alt="" decoding="async">
-      <img class="ov-img" alt="" decoding="async">
-      <span class="ov-ring" aria-hidden="true"></span>
-    </figure>
-    <div class="hero-word front display" aria-hidden="true">Own your joy</div>
+  <!-- 1 · HERO: real people cut out in front of the giant words (Scripture), the colour follows what they wear (Halo) -->
+  <section class="hero" data-tone="accent" aria-label="Own your joy">
+    <div class="hero-stage">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-word back display" aria-hidden="true">Own your joy</div>
+      <div class="hero-figure" data-figure><img class="fig" alt="" decoding="async"><img class="fig" alt="" decoding="async"></div>
+      <div class="hero-word front display" aria-hidden="true">Own your joy</div>
+    </div>
 
     <div class="hero-copy">
       <span class="eyebrow">Christian streetwear · Romania</span>
@@ -39,20 +37,18 @@
       </div>
     </div>
 
-    <div class="hero-moment" aria-live="polite">
-      <div class="hm-text"><strong data-who></strong><span data-where></span></div>
-      <div class="hm-dots" role="tablist" aria-label="Choose a photo" data-dots></div>
+    <div class="hero-side">
+      <div class="hm-dots" role="tablist" aria-label="Choose a person" data-dots></div>
+      <a class="hero-look glass" href="#" data-look>
+        <img alt="" data-look-img>
+        <span class="hl-text"><span class="eyebrow" data-who-where></span><strong data-look-name></strong><span data-look-price></span></span>
+        <span class="hl-go" data-icon="arrow"></span>
+      </a>
     </div>
-
-    <a class="hero-look glass" href="#" data-look>
-      <img alt="" data-look-img>
-      <span class="hl-text"><span class="eyebrow">Worn here</span><strong data-look-name></strong><span data-look-price></span></span>
-      <span class="hl-go" data-icon="arrow"></span>
-    </a>
   </section>
 
   <!-- 2 · NEW IN: on people first -->
-  <section class="section" id="new" aria-label="New in">
+  <section class="section" id="new" data-tone="base" aria-label="New in">
     <div class="wrap">
       <div class="sec-head">
         <div data-reveal>
@@ -69,7 +65,7 @@
   </section>
 
   <!-- 3 · THE TABLE: a human story -->
-  <section class="section table" id="story" aria-label="Who do you sit at the table with?">
+  <section class="section table" id="story" data-tone="warm" aria-label="Who do you sit at the table with?">
     <div class="wrap table-grid">
       <figure class="tb-photo big" data-reveal><img data-tb="big" alt="Friends around a table with candles, wearing the 99 ♥ 1 crewneck" loading="lazy"></figure>
       <figure class="tb-photo small" data-reveal><img data-tb="small" alt="The hand-drawn print on the Cu Cine Stai la Masa tee" loading="lazy"></figure>
@@ -83,7 +79,7 @@
   </section>
 
   <!-- 4 · BUILT TOGETHER: the community -->
-  <section class="section community" id="community" aria-label="The BlissDEPT community">
+  <section class="section community" id="community" data-tone="sand" aria-label="The BlissDEPT community">
     <div class="wrap">
       <div class="sec-head">
         <div data-reveal>
@@ -117,7 +113,7 @@
   </section>
 
   <!-- 5 · THE PROMISE: the oval + the verse -->
-  <section class="section promise" aria-label="Own your joy">
+  <section class="section promise" data-tone="base" aria-label="Own your joy">
     <div class="wrap promise-grid">
       <div class="coin" aria-hidden="true">
         <div class="coin-in">

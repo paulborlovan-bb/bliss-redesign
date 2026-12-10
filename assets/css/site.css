@@ -8,6 +8,17 @@
 }
 html { --accent: #8DB0CF; transition: --accent 1.2s var(--ease-out); scroll-behavior: smooth; }
 body { overflow-x: clip; }
+/* Page tone: the whole page shares one background colour that changes as each section reaches the middle
+   of the screen (sections set data-tone, site.js copies it to <html>). No section has an edge of its own. */
+html { --tone: var(--bg); }
+html[data-tone="accent"] { --tone: color-mix(in srgb, var(--accent) 34%, #F3EFE9); }
+html[data-tone="sand"] { --tone: color-mix(in srgb, var(--accent) 14%, #EEE9E2); }
+html[data-tone="warm"] { --tone: #EFE6D9; }
+html[data-theme="dark"][data-tone="accent"] { --tone: color-mix(in srgb, var(--accent) 24%, #100D0C); }
+html[data-theme="dark"][data-tone="sand"] { --tone: color-mix(in srgb, var(--accent) 9%, #0E0C0B); }
+html[data-theme="dark"][data-tone="warm"] { --tone: #18120F; }
+body { background-color: var(--tone); transition: background-color 1.1s var(--ease-out), color .5s var(--ease-out); }
+
 .page-tint {
   position: fixed;
   inset: 0;

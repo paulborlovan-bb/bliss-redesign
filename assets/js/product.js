@@ -131,7 +131,13 @@
   const sayImg = ph.people[1] || ph.people[0] || ph.flat[0];
   const sayEl = $('[data-says-img]');
   sayEl.alt = `${p.title}, worn`;
-  if (p.packshot !== null && p.packshot !== undefined) {
+  if (PEOPLE.cut[p.handle]) {
+    // a real person, cut out ahead of time (assets/img/people), standing in front of the words
+    const fig = $('.says-oval');
+    fig.classList.add('is-person');
+    fig.style.setProperty('--sink', PEOPLE.sink[p.handle] || '0%');
+    sayEl.src = `assets/img/people/${PEOPLE.cut[p.handle]}.webp`;
+  } else if (p.packshot !== null && p.packshot !== undefined) {
     // studio photos on white: cut the person out so they stand in front of the words (Scripture)
     $('.says-oval').classList.add('is-cut');
     B.cutoutURL(sayImg.src, 1000).then((u) => { sayEl.src = u; }).catch(() => { sayEl.src = B.img(sayImg.src, 900); });

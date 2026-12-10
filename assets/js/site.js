@@ -114,6 +114,17 @@
     root.querySelectorAll('[data-reveal]:not(.in)').forEach((el) => { if (io) io.observe(el); else el.classList.add('in'); });
   }
 
+  /* ---------- page tone: the section in the middle of the screen sets the page background (see site.css) ---------- */
+  function tones() {
+    const els = [...document.querySelectorAll('body [data-tone]')];
+    if (!els.length) return;
+    const html = document.documentElement;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting && html.dataset.tone !== e.target.dataset.tone) html.dataset.tone = e.target.dataset.tone; });
+    }, { rootMargin: '-48% 0px -48% 0px' });
+    els.forEach((el) => io.observe(el));
+  }
+
   /* ---------- simple email forms (prototype: no data leaves the page) ---------- */
   document.addEventListener('submit', (e) => {
     const f = e.target.closest('[data-join]');
@@ -125,7 +136,7 @@
   });
 
   B.refresh();
-  window.Site = { photos, productURL, card, reveal, kindLabel, isNew, esc, titleHTML, params };
-  document.addEventListener('DOMContentLoaded', () => reveal());
-  if (document.readyState !== 'loading') reveal();
+  window.Site = { photos, productURL, card, reveal, tones, kindLabel, isNew, esc, titleHTML, params };
+  const ready = () => { reveal(); tones(); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready();
 })();
