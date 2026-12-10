@@ -150,8 +150,14 @@
 .hc-buy { display: flex; align-items: center; gap: 14px; border-top: 1px solid var(--line); padding-top: 16px; }
 .hc-price { font-family: var(--font-display); font-weight: 700; font-size: 30px; line-height: 1; white-space: nowrap; }
 .hc-buy .btn { flex: 1; }
-.hc-more { align-self: flex-start; font-size: 13px; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; }
-.hc-more:hover { color: var(--text); }
+.hc-title a { color: inherit; text-decoration: none; transition: color .3s; }
+.hc-title a:hover { color: var(--red); }
+/* the way to the product page */
+.hc-go { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 50px; padding: 0 6px 0 20px; border-radius: var(--r-pill); font-size: 15px; font-weight: 500; color: var(--text); text-decoration: none; transition: transform .35s var(--ease-out), background-color .3s; }
+.hc-go:hover { transform: translateY(-2px); }
+.hc-go-ic { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--text); color: var(--bg); transition: transform .35s var(--ease-out); }
+.hc-go-ic svg { width: 16px; height: 16px; }
+.hc-go:hover .hc-go-ic { transform: translateX(3px); }
 
 .hero-foot { position: absolute; left: var(--side); bottom: 78px; z-index: 3; max-width: 250px; display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: var(--text-2); }
 .hero-own { font-family: var(--font-script); font-size: 34px; line-height: 1.1; color: var(--red); }
@@ -304,17 +310,35 @@
 .join-faces span { margin-left: 12px; font-size: 14px; color: rgba(255, 255, 255, .85); }
 
 /* ---------- 5 · the promise ---------- */
-.promise-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
-.coin { position: relative; width: min(480px, 100%); aspect-ratio: 220 / 92; perspective: 1400px; justify-self: center; }
-.coin-in { position: absolute; inset: 0; transform-style: preserve-3d; animation: coin-turn 10s var(--ease-io) infinite; }
-.face { position: absolute; inset: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; display: grid; place-items: center; filter: drop-shadow(0 24px 30px rgba(94, 18, 20, .35)); }
-.face.front .bliss-logo, .face.front svg { width: 100%; height: 100%; }
-.face.back { transform: rotateY(180deg); border-radius: 50%; background: var(--red-deep); color: var(--cream); }
-.face.back::before { content: ""; position: absolute; inset: 6.5%; border-radius: 50%; border: 2px solid rgba(243, 233, 218, .7); }
-.face.back span { font-family: var(--font-script); font-size: clamp(34px, 4.6vw, 64px); }
-.coin-shadow { position: absolute; left: 12%; right: 12%; bottom: -34%; height: 16%; border-radius: 50%; background: radial-gradient(closest-side, rgba(60, 20, 20, .28), transparent); animation: coin-shadow 10s var(--ease-io) infinite; }
-@keyframes coin-turn { 0%, 30% { transform: rotateY(0) rotateX(8deg); } 50%, 80% { transform: rotateY(180deg) rotateX(8deg); } 100% { transform: rotateY(360deg) rotateX(8deg); } }
-@keyframes coin-shadow { 0%, 30%, 50%, 80%, 100% { transform: scaleX(1); } 40%, 90% { transform: scaleX(.3); } }
+.promise-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+/* the oval patch: a front (the logo), a back ("Own your joy") and a stitched edge made of thin layers in depth */
+.coin { position: relative; width: min(640px, 100%); aspect-ratio: 220 / 92; justify-self: center; container-type: inline-size; --step: .2cqw; --sx: 50%; margin-block: 40px 70px; }
+.coin-float { position: absolute; inset: 0; perspective: 1800px; animation: coin-bob 6s ease-in-out infinite; }
+.coin-in { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(12deg) rotateZ(-4deg); }
+.coin-in > * { position: absolute; border-radius: 50%; }
+.rim {
+  inset: calc(2.2% + var(--b) * 1.6%) calc(.9% + var(--b) * .7%);
+  background: color-mix(in srgb, #5E1214 calc(var(--b) * 100%), #8C1D20);
+  transform: translateZ(calc(var(--z) * var(--step)));
+}
+.rim:first-child { box-shadow: 0 40px 70px -24px rgba(60, 14, 14, .55); }
+.face { inset: 0; display: block; -webkit-backface-visibility: hidden; backface-visibility: hidden; transform: translateZ(calc(9.6 * var(--step))); }
+.face.back { transform: rotateY(180deg) translateZ(calc(9.6 * var(--step))); }
+.face.front .bliss-logo { position: absolute; inset: 0; width: 100%; height: 100%; }
+.face.front .bliss-logo svg { width: 100%; height: 100%; display: block; }
+.face.back::before { content: ""; position: absolute; inset: 2.2% .9%; border-radius: 50%; background: radial-gradient(ellipse at 50% 30%, #B42A2D, #8E1E21 75%); }
+.face.back::after { content: ""; position: absolute; inset: 10% 4.6%; border-radius: 50%; border: .45cqw solid #F3E9DA; }
+.back-txt { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; padding-bottom: 2%; font-family: var(--font-script); font-size: 12.5cqw; line-height: 1; color: #F3E9DA; white-space: nowrap; }
+/* fabric weave and a soft light that slides across while the oval turns */
+.weave, .sheen { position: absolute; inset: 2.2% .9%; border-radius: 50%; pointer-events: none; z-index: 2; }
+.weave { background: repeating-linear-gradient(45deg, rgba(0, 0, 0, .07) 0 1px, transparent 1px 4px), repeating-linear-gradient(-45deg, rgba(255, 255, 255, .05) 0 1px, transparent 1px 4px); }
+.sheen { background: linear-gradient(100deg, transparent 32%, rgba(255, 244, 230, .34) 47%, rgba(255, 244, 230, .08) 55%, transparent 68%) var(--sx) 0 / 300% 100% no-repeat; }
+.coin-shadow { position: absolute; left: 10%; right: 10%; bottom: -26%; height: 20%; border-radius: 50%; background: radial-gradient(closest-side, rgba(50, 14, 14, .34), transparent); transform: scaleX(var(--ss, 1)); }
+[data-theme="dark"] .coin-shadow { background: radial-gradient(closest-side, rgba(0, 0, 0, .6), transparent); }
+@keyframes coin-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+/* without the scroll scripts the oval turns by itself */
+html:not(.motion) .coin-in { animation: coin-turn 12s var(--ease-io) infinite; }
+@keyframes coin-turn { 0%, 30% { transform: rotateX(12deg) rotateZ(-4deg) rotateY(0); } 50%, 80% { transform: rotateX(12deg) rotateZ(-4deg) rotateY(180deg); } 100% { transform: rotateX(12deg) rotateZ(-4deg) rotateY(360deg); } }
 .promise-copy { display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
 .verse { margin: 0; font-size: clamp(54px, 6.6vw, 112px); }
 .verse em { font-style: normal; color: var(--red); }
@@ -353,9 +377,9 @@
   .wall-item[data-reveal] { opacity: 1; transform: none; }
   .together { grid-template-columns: 1fr; }
   .promise-grid { grid-template-columns: 1fr; }
-  .coin { width: min(360px, 82vw); margin-bottom: 40px; }
+  .coin { width: min(460px, 92%); margin-block: 10px 60px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .coin-in, .coin-shadow { animation: none; }
+  .coin-in, .coin-float, html:not(.motion) .coin-in { animation: none; }
   .hero-word .ch, .hero-word .w.out .ch { transition: none; }
 }

@@ -40,7 +40,7 @@ Local preview: `node serve.mjs 8786`, then open http://127.0.0.1:8786/
 
 - Smooth scrolling with Lenis; it stops while the bag or quick view is open and leaves the drawer, modal and menu to scroll on their own.
 - Every `main .h2` rises word by word; the footer "Own your joy" rises letter by letter at the end of the page.
-- Home: the hero name sinks while the person steps closer and the rail and card drift away. The table photo opens up from a smaller frame, and the print close-up floats past. A band of words and faces slides in two directions. On desktop (≥861px) the "Built together" wall pins and slides sideways, with a light skew from scroll speed and a progress bar. The coin rolls in and the verse lights up word by word.
+- Home: the hero name sinks while the person steps closer and the rail and card drift away. The table photo opens up from a smaller frame, and the print close-up floats past. A band of words and faces slides in two directions. On desktop (≥861px) the "Built together" wall pins and slides sideways, with a light skew from scroll speed and a progress bar. The oval patch (front: logo, back: "Own your joy", an edge of 19 thin layers stacked in depth so it has real thickness) turns once while it crosses the screen, with a light that slides across it and a shadow that narrows when it is edge-on; the verse lights up word by word.
 - Product: the title rises, the gallery photos drift inside their frames on desktop, and the person in "What it says" rises in front of the words.
 - Collection: smooth scrolling, and the title rises on every filter change.
 - With `prefers-reduced-motion` (or if the CDN is down) `Motion.on` is false and none of this runs: the pages behave exactly as before.

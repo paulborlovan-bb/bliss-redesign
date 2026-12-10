@@ -82,6 +82,9 @@
     hc('buy').disabled = p.soldOut;
     hc('buy').textContent = p.soldOut ? 'Sold out' : 'Add to bag';
     hc('more').href = S.productURL(p);
+    hc('title').href = S.productURL(p);
+    hc('go').textContent = `See the ${{ Hoodie: 'hoodie', 'T-Shirt': 'T-shirt', Crewneck: 'crewneck' }[p.kind] || 'piece'}`;
+    hc('goic').innerHTML = B.icon('arrow');
   }
 
   function show(i) {
@@ -251,6 +254,15 @@
   bands[0].innerHTML = bandRow(['Own your joy', 'Made together', 'Worn by real people'], 0);
   bands[1].innerHTML = bandRow(['Rejoice always', 'Cu cine stai la masă?', 'Built with you'], 3);
 
+  /* ---------- the promise: the oval patch gets a real edge (thin layers stacked in depth) ---------- */
+  const coinIn = $('[data-coin]');
+  const coinEl = $('.coin');
+  const RIM = 9;
+  coinIn.insertAdjacentHTML('afterbegin', Array.from({ length: RIM * 2 + 1 }, (_, i) => {
+    const z = i - RIM;
+    return `<i class="rim" style="--z:${z};--b:${(Math.abs(z) / RIM).toFixed(2)}"></i>`;
+  }).join(''));
+
   B.refresh();
   S.reveal();
 
@@ -307,7 +319,23 @@
   });
 
   // the promise: the coin rolls in, the verse lights up word by word as you read
-  gsap.fromTo('.coin', { scale: 0.7, rotate: -16, y: 90 }, { scale: 1, rotate: 0, y: 0, ease: 'none', scrollTrigger: { trigger: '.promise', start: 'top bottom', end: 'center 55%', scrub: true } });
+  // the oval turns once while it crosses the screen: "Own your joy" on the way in, the logo while you read, then it turns on
+  const shadow = $('.coin-shadow');
+  gsap.set(coinIn, { rotationX: 12, rotationZ: -4 });
+  gsap.fromTo(coinIn, { rotationY: -180 }, {
+    rotationY: 180,
+    ease: 'none',
+    scrollTrigger: { trigger: '.promise-grid', start: 'top 92%', end: 'bottom 8%', scrub: 1 },
+    onUpdate() {
+      const r = gsap.getProperty(coinIn, 'rotationY');
+      const c = Math.abs(Math.cos((r * Math.PI) / 180));
+      shadow.style.setProperty('--ss', (0.4 + 0.6 * c).toFixed(3));
+      // the light slides across whichever face is turned to you
+      const k = ((((r + 90) % 180) + 180) % 180) / 180;
+      coinEl.style.setProperty('--sx', `${(100 - k * 100).toFixed(1)}%`);
+    },
+  });
+  gsap.fromTo(coinEl, { scale: 0.84, y: 70 }, { scale: 1, y: -30, ease: 'none', scrollTrigger: { trigger: '.promise', start: 'top bottom', end: 'bottom top', scrub: true } });
   gsap.fromTo(Mo.words($('.verse')), { opacity: 0.12 }, { opacity: 1, stagger: 0.15, ease: 'none', scrollTrigger: { trigger: '.promise', start: 'top 70%', end: 'center 50%', scrub: true } });
 
   ST.refresh();
