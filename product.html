@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BlissDEPT · Product</title>
+<meta name="description" content="BlissDEPT product page redesign, round 2: Together. Prototype.">
+<meta name="robots" content="noindex">
+<script>(function () { var t = new URLSearchParams(location.search).get('theme'); try { t = t || localStorage.getItem('bliss-theme'); } catch (e) {} if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); })();</script>
+<link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/product.css">
+</head>
+<body data-page="product">
+<div class="page-tint" aria-hidden="true"></div>
+<header data-site-header></header>
+
+<main class="pdp">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="home.html">Home</a><span aria-hidden="true">/</span><a data-crumb-kind href="collection.html"></a><span aria-hidden="true">/</span><span data-crumb-title></span></nav>
+
+    <div class="pdp-grid">
+      <div class="pdp-gallery">
+        <div class="gal" data-gallery></div>
+        <div class="gal-foot"><span class="gal-count" data-gal-count></span><button class="btn btn-line btn-sm" data-gal-more hidden></button></div>
+      </div>
+
+      <aside class="pdp-buy">
+        <div class="buy glass">
+          <span class="eyebrow" data-kind></span>
+          <h1 class="display pdp-title" data-title></h1>
+          <div class="pdp-price-row"><span class="pdp-price" data-price></span><span class="stock" data-stock></span></div>
+          <p class="pdp-short" data-short></p>
+
+          <div class="size-head"><span class="eyebrow">Size</span><span class="size-pick" data-size-pick></span></div>
+          <div class="sizes" data-sizes role="radiogroup" aria-label="Size"></div>
+          <p class="fit-note" data-fit></p>
+
+          <button class="btn btn-red pdp-add" data-add-btn></button>
+          <form class="notify-back" data-join="We’ll email you when it’s back." data-notify hidden>
+            <label class="sr-only" for="nb-email">Your email</label>
+            <input id="nb-email" type="email" required placeholder="Email me when it’s back" autocomplete="email">
+            <button class="btn btn-sm" type="submit">Notify me</button>
+          </form>
+
+          <ul class="perks">
+            <li><span data-icon="bag"></span>Ships from Romania in 1–3 business days</li>
+            <li><span data-icon="arrow"></span>Romania 1–2 days · Europe 5–10 days</li>
+            <li><span data-icon="heart"></span>14-day returns, unworn with tags</li>
+          </ul>
+
+          <div class="acc">
+            <details open><summary>Details</summary><ul data-details></ul></details>
+            <details><summary>The story</summary><p data-story></p></details>
+            <details><summary>Shipping &amp; returns</summary>
+              <p>We ship worldwide from Romania. Orders leave within 1–3 business days. Delivery takes 1–2 business days in Romania, 5–10 in Europe and 7–14 to the rest of the world. EU prices include taxes.</p>
+              <p>Returns within 14 days of delivery, unworn and unwashed with tags attached. Write to <a href="mailto:contact@bliss-dept.com">contact@bliss-dept.com</a> with your order number. Sale items are final.</p>
+            </details>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- what it says: giant words behind real people -->
+  <section class="says" aria-label="What it says">
+    <div class="says-word display" data-says aria-hidden="true"></div>
+    <figure class="says-oval"><img data-says-img alt="" loading="lazy"><span class="ov-ring" aria-hidden="true"></span></figure>
+    <div class="says-copy" data-reveal>
+      <span class="eyebrow">What it says</span>
+      <p class="display" data-says-line></p>
+    </div>
+  </section>
+
+  <!-- the family -->
+  <section class="section fam" aria-label="Worn by the family">
+    <div class="wrap">
+      <div class="sec-head">
+        <div data-reveal><span class="eyebrow">The BlissDEPT family</span><h2 class="display h2">Worn by<br><em>real people.</em></h2></div>
+        <a class="link-arrow" href="home.html#community" data-reveal>See the community <span data-icon="arrow"></span></a>
+      </div>
+    </div>
+    <div class="fam-strip" data-fam></div>
+  </section>
+
+  <!-- more -->
+  <section class="section more" aria-label="You might also like">
+    <div class="wrap">
+      <div class="sec-head"><div data-reveal><span class="eyebrow">Keep looking</span><h2 class="display h2">Goes well with</h2></div><a class="link-arrow" href="collection.html" data-reveal>Shop all pieces <span data-icon="arrow"></span></a></div>
+      <div class="grid" data-more></div>
+    </div>
+  </section>
+</main>
+
+<div class="pdp-sticky glass-strong" data-sticky aria-hidden="true">
+  <img data-st-img alt="">
+  <span class="st-text"><strong data-st-title></strong><span data-st-meta></span></span>
+  <button class="btn btn-red btn-sm" data-st-add></button>
+</div>
+
+<footer data-site-footer></footer>
+
+<script src="data/products.js"></script>
+<script src="data/people.js"></script>
+<script src="assets/js/shop.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/product.js"></script>
+</body>
+</html>

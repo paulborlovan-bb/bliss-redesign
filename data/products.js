@@ -311,7 +311,7 @@ window.BLISS_PRODUCTS = [
   "model": 0,
   "lifestyle": 4,
   "material": "180gsm cotton, garment dyed",
-  "fit": "Regular",
+  "fit": "Oversized",
   "short": "Who do you sit at the table with?",
   "soldOut": false
  },
@@ -408,7 +408,7 @@ window.BLISS_PRODUCTS = [
   "model": 0,
   "lifestyle": 5,
   "material": "180gsm cotton, garment dyed",
-  "fit": "Regular",
+  "fit": "Oversized",
   "short": "Jesus saves. Printed loud.",
   "soldOut": false
  },
@@ -490,7 +490,7 @@ window.BLISS_PRODUCTS = [
   "model": 0,
   "lifestyle": 1,
   "material": "180gsm cotton, garment dyed",
-  "fit": "Regular",
+  "fit": "Oversized",
   "short": "Life lately: blessed.",
   "soldOut": false
  },
@@ -607,7 +607,7 @@ window.BLISS_PRODUCTS = [
   "model": 0,
   "lifestyle": 0,
   "material": "180gsm cotton, garment dyed",
-  "fit": "Regular",
+  "fit": "Oversized",
   "short": "The fruit of the Spirit.",
   "soldOut": false
  },
@@ -694,7 +694,7 @@ window.BLISS_PRODUCTS = [
   "model": 3,
   "lifestyle": 2,
   "material": "300gsm heavyweight cotton",
-  "fit": "Boxy",
+  "fit": "Oversized",
   "short": "He leaves the 99 for the one.",
   "soldOut": true
  },
@@ -967,7 +967,7 @@ window.BLISS_PRODUCTS = [
   "model": 4,
   "lifestyle": 2,
   "material": "300gsm heavyweight cotton",
-  "fit": "Boxy",
+  "fit": "Oversized",
   "short": "Talk to Him first.",
   "soldOut": true
  }

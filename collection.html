@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BlissDEPT · Shop all pieces</title>
+<meta name="description" content="BlissDEPT collection page redesign, round 2: Together. Prototype.">
+<meta name="robots" content="noindex">
+<script>(function () { var t = new URLSearchParams(location.search).get('theme'); try { t = t || localStorage.getItem('bliss-theme'); } catch (e) {} if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); })();</script>
+<link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/collection.css">
+</head>
+<body data-page="collection">
+<div class="page-tint" aria-hidden="true"></div>
+<header data-site-header></header>
+
+<main class="wrap col-main">
+  <section class="col-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="home.html">Home</a><span aria-hidden="true">/</span><span data-crumb>All pieces</span></nav>
+    <div class="col-title-row">
+      <div>
+        <h1 class="display col-title" data-title>All pieces</h1>
+        <p class="lead" data-intro></p>
+      </div>
+      <a class="col-people glass" href="home.html#community">
+        <span class="faces" data-faces></span>
+        <span><strong>Worn by the family</strong><small>See the community</small></span>
+      </a>
+    </div>
+  </section>
+
+  <div class="col-bar glass-strong" data-bar>
+    <div class="chips" role="tablist" aria-label="Filter by type" data-chips></div>
+    <div class="col-tools">
+      <div class="view-toggle" role="group" aria-label="Photo style">
+        <button aria-pressed="true" data-view="people">On people</button>
+        <button aria-pressed="false" data-view="flat">Flat</button>
+      </div>
+      <label class="sort"><span class="sr-only">Sort</span>
+        <select data-sort>
+          <option value="featured">Featured</option>
+          <option value="new">Newest</option>
+          <option value="low">Price, low to high</option>
+          <option value="high">Price, high to low</option>
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <p class="col-count" data-count aria-live="polite"></p>
+  <div class="grid col-grid" data-grid></div>
+
+  <section class="col-foot" aria-label="Missing your size">
+    <div>
+      <span class="eyebrow">Missing your size?</span>
+      <h2 class="display">Drops are small.<br>We’ll tell you first.</h2>
+    </div>
+    <form class="col-join glass" data-join="You’re on the list. We’ll write when sizes are back.">
+      <label class="sr-only" for="col-email">Your email</label>
+      <input id="col-email" type="email" required placeholder="Your email" autocomplete="email">
+      <button class="btn btn-red" type="submit">Tell me</button>
+    </form>
+  </section>
+</main>
+
+<footer data-site-footer></footer>
+
+<script src="data/products.js"></script>
+<script src="data/people.js"></script>
+<script src="assets/js/shop.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/collection.js"></script>
+</body>
+</html>

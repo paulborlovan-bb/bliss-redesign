@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BlissDEPT · Own your joy · Home</title>
+<meta name="description" content="BlissDEPT home page redesign, round 2: Together. Prototype.">
+<meta name="robots" content="noindex">
+<script>(function () { var t = new URLSearchParams(location.search).get('theme'); try { t = t || localStorage.getItem('bliss-theme'); } catch (e) {} if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); })();</script>
+<link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/home.css">
+</head>
+<body data-page="home">
+<div class="page-tint" aria-hidden="true"></div>
+<header data-site-header></header>
+
+<main id="top">
+  <h1 class="sr-only">BlissDEPT. Christian streetwear from Romania. Own your joy.</h1>
+
+  <!-- 1 · HERO: real people in the oval, giant words behind and in front, the colour follows what they wear -->
+  <section class="hero" aria-label="Own your joy">
+    <div class="hero-bg" aria-hidden="true"><div class="halo"></div></div>
+    <div class="hero-word back display" aria-hidden="true">Own your joy</div>
+    <figure class="oval" data-oval>
+      <img class="ov-img" alt="" decoding="async">
+      <img class="ov-img" alt="" decoding="async">
+      <span class="ov-ring" aria-hidden="true"></span>
+    </figure>
+    <div class="hero-word front display" aria-hidden="true">Own your joy</div>
+
+    <div class="hero-copy">
+      <span class="eyebrow">Christian streetwear · Romania</span>
+      <p>Clothes that say what we believe. Worn by real people, and made together with the community that wears them.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-red" href="collection.html">Shop the pieces</a>
+        <a class="btn btn-glass" href="#community">Join the community</a>
+      </div>
+    </div>
+
+    <div class="hero-moment" aria-live="polite">
+      <div class="hm-text"><strong data-who></strong><span data-where></span></div>
+      <div class="hm-dots" role="tablist" aria-label="Choose a photo" data-dots></div>
+    </div>
+
+    <a class="hero-look glass" href="#" data-look>
+      <img alt="" data-look-img>
+      <span class="hl-text"><span class="eyebrow">Worn here</span><strong data-look-name></strong><span data-look-price></span></span>
+      <span class="hl-go" data-icon="arrow"></span>
+    </a>
+  </section>
+
+  <!-- 2 · NEW IN: on people first -->
+  <section class="section" id="new" aria-label="New in">
+    <div class="wrap">
+      <div class="sec-head">
+        <div data-reveal>
+          <span class="eyebrow">New in · the November drop</span>
+          <h2 class="display h2">Made heavy.<br>Worn <em>warm.</em></h2>
+        </div>
+        <div class="sec-side" data-reveal>
+          <p class="lead">Heavy fleece for the cold months. You see every piece on a real person first; hover for the flat photo.</p>
+          <a class="link-arrow" href="collection.html">See all 10 pieces <span data-icon="arrow"></span></a>
+        </div>
+      </div>
+      <div class="grid" data-new></div>
+    </div>
+  </section>
+
+  <!-- 3 · THE TABLE: a human story -->
+  <section class="section table" id="story" aria-label="Who do you sit at the table with?">
+    <div class="wrap table-grid">
+      <figure class="tb-photo big" data-reveal><img data-tb="big" alt="Friends around a table with candles, wearing the 99 ♥ 1 crewneck" loading="lazy"></figure>
+      <figure class="tb-photo small" data-reveal><img data-tb="small" alt="The hand-drawn print on the Cu Cine Stai la Masa tee" loading="lazy"></figure>
+      <div class="tb-copy" data-reveal>
+        <span class="eyebrow">Cu cine stai la masă?</span>
+        <h2 class="display h2">Who do you sit at the table <em>with?</em></h2>
+        <p class="lead">The best things happen around a table: bread, stories, prayer and the people you love. We printed the question on a tee, because it’s a good one to ask every day.</p>
+        <a class="mini-prod glass" data-tb="prod" href="#"></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · BUILT TOGETHER: the community -->
+  <section class="section community" id="community" aria-label="The BlissDEPT community">
+    <div class="wrap">
+      <div class="sec-head">
+        <div data-reveal>
+          <span class="eyebrow">The BlissDEPT family</span>
+          <h2 class="display h2">Built<br><em>together.</em></h2>
+        </div>
+        <div class="sec-side" data-reveal>
+          <p class="lead">BlissDEPT grows with the people who wear it. Share how you wear it, help pick the next design, and hear first when a drop opens.</p>
+        </div>
+      </div>
+
+      <div class="wall" data-wall></div>
+
+      <div class="together">
+        <div class="vote glass" id="vote" data-reveal>
+          <span class="eyebrow">Your vote</span>
+          <h3 class="display">Help design the next drop <span class="ph">Example options</span></h3>
+          <p>Three ideas are on the table. Pick the one you want to wear. The winner goes into production.</p>
+          <div class="vote-list" data-vote role="radiogroup" aria-label="Next drop ideas"></div>
+          <p class="vote-done" data-vote-done hidden></p>
+        </div>
+        <form class="join" id="join" data-join="You’re in. Welcome to the family." data-reveal>
+          <span class="eyebrow">Join the family</span>
+          <h3 class="display">First to know.</h3>
+          <p>New drops, design votes and get-togethers. One email when something happens, nothing more.</p>
+          <label class="join-field glass"><span class="sr-only">Your email</span><input type="email" required placeholder="Your email" autocomplete="email"><button class="btn btn-red" type="submit">Join</button></label>
+          <div class="join-faces" data-faces aria-hidden="true"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · THE PROMISE: the oval + the verse -->
+  <section class="section promise" aria-label="Own your joy">
+    <div class="wrap promise-grid">
+      <div class="coin" aria-hidden="true">
+        <div class="coin-in">
+          <span class="face front" data-logo></span>
+          <span class="face back"><span>Own your joy</span></span>
+        </div>
+        <div class="coin-shadow"></div>
+      </div>
+      <div class="promise-copy" data-reveal>
+        <span class="eyebrow">Philippians 4:4</span>
+        <blockquote class="display verse">Rejoice in the Lord <em>always.</em></blockquote>
+        <p class="lead">Joy isn’t passive, it’s intentional. Even in difficult seasons, we are invited to choose trust over fear, faith over doubt, and joy over despair.</p>
+        <p class="promise-note">Every piece carries the oval: a small reminder, stitched on, that joy is something you choose every day.</p>
+        <a class="btn btn-red" href="collection.html">Choose yours</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer data-site-footer></footer>
+
+<script src="data/products.js"></script>
+<script src="data/people.js"></script>
+<script src="assets/js/shop.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/home.js"></script>
+</body>
+</html>
