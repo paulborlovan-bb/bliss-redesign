@@ -6,17 +6,30 @@
   const $ = (s, r = document) => r.querySelector(s);
   const root = document.documentElement;
 
-  /* ---------- 1 · hero: real people cut out in front of the words, page colour follows what they wear ---------- */
+  /* ---------- 1 · hero: pick a piece; a real person wearing it steps in front of its name ---------- */
+  const hero = $('.hero');
   const cutSrc = (h) => `assets/img/people/${PEOPLE.cut[h]}.webp`;
-  const moments = PEOPLE.moments.map((m) => ({ ...m, p: B.byHandle(m.h) })).filter((m) => m.p && PEOPLE.cut[m.h]);
-  const figs = [...document.querySelectorAll('.hero-figure .fig')];
-  const dots = $('[data-dots]');
-  const look = $('[data-look]');
-  let cur = -1, layer = 0, timer = null, paused = false;
-  const DURATION = 5600;
+  const items = PEOPLE.moments.map((m) => ({ ...m, p: B.byHandle(m.h) })).filter((m) => m.p && PEOPLE.cut[m.h]);
+  const figs = [...hero.querySelectorAll('.fig')];
+  const words = [...hero.querySelectorAll('.hero-word .w')];
+  const rail = $('.hero-rail');
+  const railList = $('[data-rail]');
+  const card = $('.hero-card');
+  const hc = (k) => card.querySelector(`[data-hc="${k}"]`);
+  const sizeSel = {};
+  const DURATION = 6500;
+  const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21.2S3.6 16.1 1.9 10.6C.8 7 3.1 3.6 6.6 3.6c2.3 0 3.9 1.3 5.4 3.2 1.5-1.9 3.1-3.2 5.4-3.2 3.5 0 5.8 3.4 4.7 7C20.4 16.1 12 21.2 12 21.2z"/></svg>';
+  let cur = -1, layer = 0, wordTimer = null, cardTok = 0;
+  let stopped = B.reduced; // autoplay stops for good once someone picks a piece or a size
+  const pauses = new Set();
 
-  dots.innerHTML = moments.map((m, i) => `<button role="tab" aria-label="${S.esc(m.who)}" aria-selected="false" data-i="${i}"><i></i></button>`).join('');
-  const preload = (i) => { const im = new Image(); im.src = cutSrc(moments[(i + moments.length) % moments.length].h); };
+  railList.innerHTML = items.map((m, i) => {
+    const ph = S.photos(m.p);
+    const t = ph.flat[0] || ph.people[0];
+    return `<button class="rail-thumb" role="tab" aria-selected="false" tabindex="-1" aria-label="${S.esc(m.p.title)}" data-i="${i}"><img src="${B.img(t.src, 160)}" alt=""></button>`;
+  }).join('');
+  const thumbs = [...railList.children];
+  const preload = (i) => { const im = new Image(); im.src = cutSrc(items[(i + items.length) % items.length].h); };
 
   function setAccent(c, instant) {
     if (!instant) { root.style.setProperty('--accent', c); return; }
@@ -26,11 +39,58 @@
     root.style.transition = '';
   }
 
-  function show(i, instant) {
-    const n = (i + moments.length) % moments.length;
+  // the name, as big as the width allows (Scripture)
+  const wordHTML = (text) => [...text.toUpperCase()].map((ch, i) => (ch === ' ' ? '<span class="sp"></span>'
+    : `<span class="ch${ch === '♥' ? ' heart' : ''}" style="--i:${i}">${ch === '♥' ? HEART : S.esc(ch)}</span>`)).join('');
+  function fitWord() {
+    hero.style.setProperty('--fs', '100px');
+    const w100 = words[0].getBoundingClientRect().width || 1;
+    const phone = matchMedia('(max-width: 860px)').matches;
+    const stageH = $('.hero-stage').clientHeight;
+    const fs = Math.min(((hero.clientWidth - (phone ? 24 : 64)) / w100) * 100, ((phone ? 0.22 : 0.34) * stageH) / 0.8);
+    hero.style.setProperty('--fs', `${fs.toFixed(1)}px`);
+  }
+  function setWord(text) {
+    clearTimeout(wordTimer);
+    const put = () => {
+      words.forEach((w) => { w.classList.remove('out'); w.classList.add('pre'); w.innerHTML = wordHTML(text); });
+      fitWord();
+      void hero.offsetWidth;
+      words.forEach((w) => w.classList.remove('pre'));
+    };
+    if (!words[0].children.length) { put(); return; }
+    words.forEach((w) => w.classList.add('out'));
+    wordTimer = setTimeout(put, 420);
+  }
+  addEventListener('resize', () => { clearTimeout(fitWord.t); fitWord.t = setTimeout(fitWord, 120); });
+  if (document.fonts) document.fonts.ready.then(fitWord);
+
+  function renderCard(m) {
+    const p = m.p;
+    const ph = S.photos(p);
+    if (!(p.handle in sizeSel)) sizeSel[p.handle] = B.firstSize(p);
+    const sel = sizeSel[p.handle];
+    hc('face').src = B.img((ph.people[0] || ph.flat[0]).src, 80);
+    hc('who').textContent = `${m.who} · ${m.where}`;
+    hc('kind').textContent = `${p.kind === 'T-Shirt' ? 'T-shirt' : p.kind} · ${p.fit} fit`;
+    hc('title').innerHTML = S.titleHTML(p.title);
+    hc('short').textContent = p.short;
+    const left = p.sizes.filter((x) => x.available).length;
+    hc('stock').textContent = p.soldOut ? 'Sold out' : left === p.sizes.length ? 'All sizes in stock' : `${left} of ${p.sizes.length} sizes left`;
+    hc('sizes').innerHTML = p.sizes.map((x) => `<button class="size" ${x.available ? '' : 'disabled'} aria-pressed="${x.size === sel}" data-sz="${x.size}" aria-label="Size ${x.size}${x.available ? '' : ', sold out'}">${x.size}</button>`).join('');
+    hc('price').textContent = B.price(p.price);
+    hc('buy').disabled = p.soldOut;
+    hc('buy').textContent = p.soldOut ? 'Sold out' : 'Add to bag';
+    hc('more').href = S.productURL(p);
+  }
+
+  function show(i) {
+    const n = (i + items.length) % items.length;
     if (n === cur) return;
+    const first = cur < 0;
     cur = n;
-    const m = moments[cur];
+    const m = items[cur];
+    // the person (one at a time)
     const next = figs[layer ^ 1];
     const prev = figs[layer];
     next.alt = `${m.who}, wearing the ${m.p.title}`;
@@ -47,32 +107,72 @@
     next.onload = swap;
     next.src = cutSrc(m.h);
     if (next.complete && next.naturalWidth) swap();
-    setAccent(m.p.accent, instant);
-    $('[data-who-where]').textContent = `${m.who} · ${m.where}`;
-    const ph = S.photos(m.p);
-    const thumb = ph.flat[0] || ph.people[0];
-    $('[data-look-img]').src = B.img(thumb.src, 160);
-    $('[data-look-name]').textContent = m.p.title;
-    $('[data-look-price]').textContent = m.p.soldOut ? 'Sold out' : B.price(m.p.price);
-    look.href = S.productURL(m.p);
-    dots.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-selected', k === cur));
+    setAccent(m.p.accent, first);
+    setWord(m.word);
+    // the card
+    const tok = ++cardTok;
+    if (first) renderCard(m);
+    else {
+      card.classList.add('swapping');
+      setTimeout(() => { if (tok !== cardTok) return; renderCard(items[cur]); card.classList.remove('swapping'); }, 260);
+    }
+    thumbs.forEach((b, k) => { b.setAttribute('aria-selected', k === cur); b.tabIndex = k === cur ? 0 : -1; });
     preload(cur + 1);
     restart();
   }
-  function restart() {
-    clearTimeout(timer);
-    dots.style.setProperty('--dur', `${DURATION}ms`);
-    dots.classList.remove('run'); void dots.offsetWidth; dots.classList.add('run');
-    if (!paused && !B.reduced) timer = setTimeout(() => show(cur + 1), DURATION);
-  }
-  dots.addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) show(Number(b.dataset.i)); });
-  const hero = $('.hero');
-  const setPaused = (v) => { paused = v; dots.classList.toggle('paused', v); if (v) clearTimeout(timer); else restart(); };
-  new IntersectionObserver(([e]) => setPaused(!e.isIntersecting)).observe(hero);
-  document.addEventListener('visibilitychange', () => setPaused(document.hidden));
-  show(0, true);
 
-  /* gentle depth: the person and the words drift a little with the pointer */
+  // autoplay: the ring around the current thumbnail fills, then the next piece comes in
+  function restart() {
+    rail.style.setProperty('--dur', `${DURATION}ms`);
+    rail.classList.remove('run');
+    if (stopped) return;
+    void rail.offsetWidth;
+    rail.classList.add('run');
+  }
+  rail.addEventListener('animationend', (e) => { if (e.animationName === 'ring-fill' && !stopped) show(cur + 1); });
+  const pause = (why, on) => { if (on) pauses.add(why); else pauses.delete(why); rail.classList.toggle('paused', pauses.size > 0); };
+  const stop = () => { stopped = true; rail.classList.remove('run'); };
+  [rail, card].forEach((el) => {
+    el.addEventListener('pointerenter', () => pause('hover', true));
+    el.addEventListener('pointerleave', () => pause('hover', false));
+    el.addEventListener('focusin', () => pause('focus', true));
+    el.addEventListener('focusout', () => pause('focus', false));
+  });
+  new IntersectionObserver(([e]) => pause('offscreen', !e.isIntersecting)).observe(hero);
+  document.addEventListener('visibilitychange', () => pause('hidden', document.hidden));
+
+  rail.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-i]');
+    const a = e.target.closest('[data-step]');
+    if (!t && !a) return;
+    stop();
+    show(t ? Number(t.dataset.i) : cur + Number(a.dataset.step));
+  });
+  rail.addEventListener('keydown', (e) => {
+    const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (!step || !e.target.closest('.rail-thumb')) return;
+    e.preventDefault();
+    stop();
+    show(cur + step);
+    thumbs[cur].focus();
+  });
+  card.addEventListener('click', (e) => {
+    const p = items[cur].p;
+    const sz = e.target.closest('[data-sz]');
+    if (sz) {
+      stop();
+      sizeSel[p.handle] = sz.dataset.sz;
+      card.querySelectorAll('[data-sz]').forEach((b) => b.setAttribute('aria-pressed', b === sz));
+      return;
+    }
+    if (e.target.closest('[data-hc="buy"]')) {
+      stop();
+      if (B.cart.add(p.handle, sizeSel[p.handle])) setTimeout(B.openCart, 350);
+    }
+  });
+  show(0);
+
+  /* gentle depth: the person and the name drift a little with the pointer */
   if (!B.reduced && matchMedia('(hover: hover)').matches) {
     hero.addEventListener('pointermove', (e) => {
       const r = hero.getBoundingClientRect();

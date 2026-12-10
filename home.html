@@ -19,31 +19,39 @@
 <main id="top">
   <h1 class="sr-only">BlissDEPT. Christian streetwear from Romania. Own your joy.</h1>
 
-  <!-- 1 · HERO: real people cut out in front of the giant words (Scripture), the colour follows what they wear (Halo) -->
-  <section class="hero" data-tone="accent" aria-label="Own your joy">
+  <!-- 1 · HERO: pick a piece (rail, like Halo and Scripture); a real person wearing it steps in front of its name -->
+  <section class="hero" data-tone="accent" aria-label="Featured pieces">
     <div class="hero-stage">
       <div class="hero-glow" aria-hidden="true"></div>
-      <div class="hero-word back display" aria-hidden="true">Own your joy</div>
-      <div class="hero-figure" data-figure><img class="fig" alt="" decoding="async"><img class="fig" alt="" decoding="async"></div>
-      <div class="hero-word front display" aria-hidden="true">Own your joy</div>
+      <div class="hero-word back display" aria-hidden="true"><span class="w"></span></div>
+      <div class="hero-figure"><img class="fig" alt="" decoding="async"><img class="fig" alt="" decoding="async"></div>
+      <div class="hero-word front display" aria-hidden="true"><span class="w"></span></div>
     </div>
 
-    <div class="hero-copy">
-      <span class="eyebrow">Christian streetwear · Romania</span>
-      <p>Clothes that say what we believe. Worn by real people, and made together with the community that wears them.</p>
-      <div class="hero-ctas">
-        <a class="btn btn-red" href="collection.html">Shop the pieces</a>
-        <a class="btn btn-glass" href="#community">Join the community</a>
+    <div class="hero-rail glass" role="tablist" aria-label="Choose a piece" aria-orientation="vertical">
+      <button class="rail-arrow" data-step="-1" aria-label="Previous piece"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></button>
+      <div class="rail-list" data-rail></div>
+      <button class="rail-arrow" data-step="1" aria-label="Next piece"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+    </div>
+
+    <aside class="hero-card glass-strong" aria-live="polite">
+      <div class="hc-swap">
+        <span class="hc-who"><img data-hc="face" alt=""><span data-hc="who"></span></span>
+        <span class="eyebrow" data-hc="kind"></span>
+        <h2 class="hc-title display" data-hc="title"></h2>
+        <p class="hc-short" data-hc="short"></p>
+        <div class="hc-sizes">
+          <div class="hc-row"><span class="eyebrow">Size</span><span class="hc-stock" data-hc="stock"></span></div>
+          <div class="sizes" data-hc="sizes"></div>
+        </div>
       </div>
-    </div>
+      <div class="hc-buy"><span class="hc-price" data-hc="price"></span><button class="btn btn-red" data-hc="buy">Add to bag</button></div>
+      <a class="hc-more" data-hc="more" href="collection.html">Photos and details</a>
+    </aside>
 
-    <div class="hero-side">
-      <div class="hm-dots" role="tablist" aria-label="Choose a person" data-dots></div>
-      <a class="hero-look glass" href="#" data-look>
-        <img alt="" data-look-img>
-        <span class="hl-text"><span class="eyebrow" data-who-where></span><strong data-look-name></strong><span data-look-price></span></span>
-        <span class="hl-go" data-icon="arrow"></span>
-      </a>
+    <div class="hero-foot">
+      <span class="hero-own">Own your joy</span>
+      <span>Christian streetwear from Romania, worn by real people and made with the community.</span>
     </div>
   </section>
 

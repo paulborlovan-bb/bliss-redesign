@@ -31,16 +31,16 @@ window.BLISS_PEOPLE = {
     'talk-to-jesus-t-shirt':        'talk-to-jesus-t-shirt__2',
   },
   // Push a cut-out down into the bottom edge (photos cut off at a table).
-  sink: { 'crewneck-99-♥-1': '14%' },
+  sink: { 'crewneck-99-♥-1': '14%', 'cu-cine-stai-la-masa-t-shirt': '7%' },
 
-  // Hero: real people cut out, standing in front of the words; the page takes the colour of what they wear.
+  // Hero: pick a piece; a real person wearing it (cut-out) steps in front of its name, the page takes its colour.
   moments: [
-    { h: 'life-lately-t-shirt',          who: 'Meli & Clau',      where: 'Sunday walk' },
-    { h: 'crewneck-99-♥-1',              who: 'Around the table', where: 'Christmas eve' },
-    { h: 'jesus-saves-t-shirt',          who: 'Out in the wheat', where: 'Summer' },
-    { h: 'bliss-dept-patch-zip-hoodie',  who: 'In the woods',     where: 'Autumn' },
-    { h: 'cu-cine-stai-la-masa-t-shirt', who: 'Elias',            where: 'Golden hour' },
-    { h: 'hell-lost',                    who: 'Hoodie season',    where: 'Heavy fleece' },
+    { h: 'life-lately-t-shirt',          word: 'Life lately', who: 'Meli & Clau',      where: 'Sunday walk' },
+    { h: 'crewneck-99-♥-1',              word: '99 ♥ 1',      who: 'Around the table', where: 'Christmas eve' },
+    { h: 'jesus-saves-t-shirt',          word: 'Jesus saves', who: 'Out in the wheat', where: 'Summer' },
+    { h: 'bliss-dept-patch-zip-hoodie',  word: 'Church',      who: 'In the woods',     where: 'Autumn' },
+    { h: 'cu-cine-stai-la-masa-t-shirt', word: 'La masă',     who: 'Elias',            where: 'Golden hour' },
+    { h: 'hell-lost',                    word: 'Hell lost',   who: 'Hoodie season',    where: 'Heavy fleece' },
   ],
 
   // Home · "Built together" photo wall.

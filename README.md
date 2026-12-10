@@ -4,7 +4,7 @@
 
 The client liked Halo (A) and Scripture (B). Round 2 merges them, puts people and the community first, and is calmer.
 
-- `home.html` · home: real people cut out of the shop photos, standing in front of giant words (Scripture), the page colour follows what they wear (Halo); new drop on people; "Who do you sit at the table with?"; "Built together" (photo wall, vote on the next design, join); the coin + Philippians 4:4
+- `home.html` · home: pick a piece on the rail (like Halo and Scripture); a real person wearing it, cut out of the shop photos, stands in front of its name in giant letters, the page takes its colour, and the card has size + add to bag; autoplay stops once someone picks; new drop on people; "Who do you sit at the table with?"; "Built together" (photo wall, vote on the next design, join); the coin + Philippians 4:4
 - `collection.html` · collection (`?type=Hoodie`, `T-Shirt`, `Crewneck`): people-first cards, flat-photo switch, sort, community tile in the grid
 - `product.html?p=<handle>` · product: people-first gallery, size + fit note from the real description, details, shipping and returns from the live policy, "What it says", the family strip, related pieces, sticky add bar
 
