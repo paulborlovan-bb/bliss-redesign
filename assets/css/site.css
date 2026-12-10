@@ -196,3 +196,16 @@ body { background-color: var(--tone); transition: background-color 1.1s var(--ea
   .card-sub { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { [data-reveal] { opacity: 1; transform: none; } }
+
+/* ---------- scroll motion (motion.js; only when motion is on) ---------- */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+/* words of a heading rise out of a mask */
+.mw { display: inline-block; overflow: hidden; vertical-align: top; padding: .06em 0 .1em; margin: -.06em 0 -.1em; }
+.mw-i { display: inline-block; will-change: transform; }
+/* footer word rises letter by letter */
+.motion .ftr-word { overflow: hidden; padding: .08em 0; }
+.ftr-word .fw-c { display: inline-block; }
+.ftr-word .fw-sp { display: inline-block; width: .22em; }

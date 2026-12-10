@@ -84,7 +84,7 @@
 .says-oval.is-cut .ov-ring { display: none; }
 /* a real person cut out of the shop photo: stands on the bottom edge and fades into the page */
 .says-oval.is-person { position: absolute; left: 50%; bottom: 0; width: min(44vw, 640px); height: 88%; aspect-ratio: auto; transform: translateX(-50%); border-radius: 0; overflow: visible; box-shadow: none; background: none; -webkit-mask-image: linear-gradient(to top, transparent 0, #000 17%), linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to top, transparent 0, #000 17%), linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%); mask-composite: intersect; }
-.says-oval.is-person img { object-fit: contain; object-position: 50% 100%; transform: translateY(var(--sink, 0%)); filter: drop-shadow(0 26px 40px rgba(40, 20, 10, .16)); }
+.says-oval.is-person img { object-fit: contain; object-position: 50% 100%; transform-origin: 50% 100%; transform: translateY(calc(var(--sink, 0%) + var(--rise, 0px))) scale(var(--rs, 1)); filter: drop-shadow(0 26px 40px rgba(40, 20, 10, .16)); }
 .says-oval.is-person .ov-ring { display: none; }
 .says-copy { position: absolute; left: clamp(18px, 4vw, 56px); bottom: clamp(70px, 8vw, 90px); max-width: 360px; }
 .says-copy .eyebrow { color: var(--text-2); }

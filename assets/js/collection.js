@@ -51,6 +51,7 @@
     const t = TYPES.find((x) => x.key === type);
     const list = sorted(type === 'all' ? all : all.filter((p) => p.kind === type));
     $('[data-title]').textContent = t.title;
+    window.Motion.rise($('[data-title]'), { now: true, stagger: 0.08 });
     $('[data-crumb]').textContent = t.title;
     $('[data-intro]').textContent = t.intro;
     document.title = `BlissDEPT · ${t.title}`;
@@ -65,6 +66,7 @@
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     S.reveal();
+    if (window.Motion.on) window.Motion.ST.refresh();
   }
 
   chips.addEventListener('click', (e) => {

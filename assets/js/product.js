@@ -60,6 +60,7 @@
   $('[data-crumb-title]').textContent = p.title;
   $('[data-kind]').textContent = `${p.kind} · ${p.fit} fit`;
   $('[data-title]').innerHTML = S.titleHTML(p.title);
+  window.Motion.rise($('[data-title]'), { now: true, delay: 0.1 });
   $('[data-price]').textContent = B.price(p.price);
   $('[data-short]').textContent = p.short;
   $('[data-fit]').textContent = fitNote();
@@ -159,4 +160,26 @@
 
   B.refresh();
   S.reveal();
+
+  /* ---------- scroll scenes (motion.js; skipped with reduced motion) ---------- */
+  const Mo = window.Motion;
+  if (!Mo.on) return;
+  const { gsap, ST, mm } = Mo;
+  // gallery (desktop): each photo drifts a little inside its frame
+  let drift = [];
+  const galDrift = () => {
+    drift.forEach((t) => t.revert());
+    drift = [];
+    if (!matchMedia('(min-width: 961px)').matches) return;
+    gal.querySelectorAll('.gal-item img').forEach((im) => {
+      drift.push(gsap.fromTo(im, { yPercent: -5, scale: 1.12 }, { yPercent: 5, scale: 1.12, ease: 'none', scrollTrigger: { trigger: im.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
+    });
+  };
+  mm.add('(min-width: 961px)', () => { galDrift(); return () => { drift.forEach((t) => t.revert()); drift = []; }; });
+  more.addEventListener('click', () => { galDrift(); ST.refresh(); });
+  // what it says: the person rises in front of the words as the band comes up
+  if (document.querySelector('.says-oval.is-person')) {
+    gsap.fromTo('.says-oval', { '--rise': '140px', '--rs': 0.9 }, { '--rise': '0px', '--rs': 1, ease: 'none', scrollTrigger: { trigger: '.says', start: 'top bottom', end: 'center 60%', scrub: true } });
+  }
+  ST.refresh();
 })();

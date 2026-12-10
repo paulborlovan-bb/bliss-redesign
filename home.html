@@ -23,9 +23,9 @@
   <section class="hero" data-tone="accent" aria-label="Featured pieces">
     <div class="hero-stage">
       <div class="hero-glow" aria-hidden="true"></div>
-      <div class="hero-word back display" aria-hidden="true"><span class="w"></span></div>
-      <div class="hero-figure"><img class="fig" alt="" decoding="async"><img class="fig" alt="" decoding="async"></div>
-      <div class="hero-word front display" aria-hidden="true"><span class="w"></span></div>
+      <div class="par par-back"><div class="hero-word back display" aria-hidden="true"><span class="w"></span></div></div>
+      <div class="par par-fig"><div class="hero-figure"><img class="fig" alt="" decoding="async"><img class="fig" alt="" decoding="async"></div></div>
+      <div class="par par-front"><div class="hero-word front display" aria-hidden="true"><span class="w"></span></div></div>
     </div>
 
     <div class="hero-rail glass" role="tablist" aria-label="Choose a piece" aria-orientation="vertical">
@@ -86,9 +86,16 @@
     </div>
   </section>
 
-  <!-- 4 · BUILT TOGETHER: the community -->
+  <!-- between: words and faces, moved along by your scroll -->
+  <section class="band" data-tone="warm" aria-hidden="true">
+    <div class="band-row" data-band></div>
+    <div class="band-row outline" data-band></div>
+  </section>
+
+  <!-- 4 · BUILT TOGETHER: the community (desktop: the wall slides sideways while you scroll) -->
   <section class="section community" id="community" data-tone="sand" aria-label="The BlissDEPT community">
     <div class="wrap">
+      <div class="wall-pin">
       <div class="sec-head">
         <div data-reveal>
           <span class="eyebrow">The BlissDEPT family</span>
@@ -100,6 +107,8 @@
       </div>
 
       <div class="wall" data-wall></div>
+      <div class="wall-bar" aria-hidden="true"><i></i><span>Scroll to meet the family</span></div>
+      </div>
 
       <div class="together">
         <div class="vote glass" id="vote" data-reveal>
@@ -143,10 +152,14 @@
 
 <footer data-site-footer></footer>
 
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
 <script src="data/products.js"></script>
 <script src="data/people.js"></script>
 <script src="assets/js/shop.js"></script>
 <script src="assets/js/site.js"></script>
+<script src="assets/js/motion.js"></script>
 <script src="assets/js/home.js"></script>
 </body>
 </html>

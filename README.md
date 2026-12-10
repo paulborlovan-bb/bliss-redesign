@@ -33,3 +33,14 @@ Three directions for the bliss-dept.com home page, each with a light and a dark 
 `index.html` links to everything. Products, photos, prices and stock come from the live store (read 3 December 2026). Checkout opens the live store's cart. The logo is a placeholder redraw.
 
 Local preview: `node serve.mjs 8786`, then open http://127.0.0.1:8786/
+
+## Scroll motion (round 2)
+
+`assets/js/motion.js` is shared by home, collection and product. It loads after GSAP 3.13 + ScrollTrigger and Lenis 1.3.4 (jsdelivr CDN, same as round 1) and exposes `window.Motion` (`on`, `gsap`, `ST`, `mm`, `lenis`, `rise(el)`, `words(el)`).
+
+- Smooth scrolling with Lenis; it stops while the bag or quick view is open and leaves the drawer, modal and menu to scroll on their own.
+- Every `main .h2` rises word by word; the footer "Own your joy" rises letter by letter at the end of the page.
+- Home: the hero name sinks while the person steps closer and the rail and card drift away. The table photo opens up from a smaller frame, and the print close-up floats past. A band of words and faces slides in two directions. On desktop (≥861px) the "Built together" wall pins and slides sideways, with a light skew from scroll speed and a progress bar. The coin rolls in and the verse lights up word by word.
+- Product: the title rises, the gallery photos drift inside their frames on desktop, and the person in "What it says" rises in front of the words.
+- Collection: smooth scrolling, and the title rises on every filter change.
+- With `prefers-reduced-motion` (or if the CDN is down) `Motion.on` is false and none of this runs: the pages behave exactly as before.

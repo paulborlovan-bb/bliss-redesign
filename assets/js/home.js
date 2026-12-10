@@ -241,6 +241,74 @@
   });
   markVote();
 
+  /* ---------- between: the band of words and faces ---------- */
+  const faces = PEOPLE.wall.map((w) => B.img(B.byHandle(w.h).images[w.i].src, 260));
+  const bandRow = (phrases, offset) => {
+    const one = phrases.map((t, i) => `<span>${t}</span><span class="band-face"><img src="${faces[(i + offset) % faces.length]}" alt="" loading="lazy"></span>`).join('');
+    return one + one + one;
+  };
+  const bands = [...document.querySelectorAll('[data-band]')];
+  bands[0].innerHTML = bandRow(['Own your joy', 'Made together', 'Worn by real people'], 0);
+  bands[1].innerHTML = bandRow(['Rejoice always', 'Cu cine stai la masă?', 'Built with you'], 3);
+
   B.refresh();
   S.reveal();
+
+  /* ---------- scroll scenes (motion.js; skipped with reduced motion) ---------- */
+  const Mo = window.Motion;
+  if (!Mo.on) return;
+  const { gsap, ST, mm } = Mo;
+
+  // hero: as you scroll on, the name sinks, the person steps closer, the rail and card drift away
+  gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } })
+    .to('.par-back, .par-front', { yPercent: 26, ease: 'none', duration: 1 }, 0)
+    .to('.par-fig', { yPercent: -5, scale: 1.07, transformOrigin: '50% 100%', ease: 'none', duration: 1 }, 0)
+    .to('.hero-glow', { opacity: 0, ease: 'none', duration: 1 }, 0);
+  mm.add('(min-width: 861px)', () => {
+    gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } })
+      .to('.hero-rail', { '--oy': '-90px', opacity: 0, ease: 'none', duration: 0.6 }, 0)
+      .to('.hero-card', { '--oy': '-150px', opacity: 0, ease: 'none', duration: 0.6 }, 0)
+      .to('.hero-foot', { opacity: 0, ease: 'none', duration: 0.4 }, 0)
+      .set({}, {}, 1);
+  });
+
+  // the table: the big photo opens up from a smaller frame, the print close-up floats past
+  document.querySelectorAll('.tb-photo').forEach((f) => f.removeAttribute('data-reveal'));
+  const open = { trigger: '.table', start: 'top 85%', end: 'top 20%', scrub: true };
+  gsap.fromTo('.tb-photo.big', { clipPath: 'inset(9% 12% 9% 12% round 80px)' }, { clipPath: 'inset(0% 0% 0% 0% round 28px)', ease: 'none', scrollTrigger: open });
+  gsap.fromTo('.tb-photo.big img', { scale: 1.3 }, { scale: 1, ease: 'none', scrollTrigger: { ...open } });
+  gsap.fromTo('.tb-photo.small', { y: 170, rotate: 7 }, { y: -50, rotate: -2, ease: 'none', scrollTrigger: { trigger: '.table', start: 'top bottom', end: 'bottom top', scrub: true } });
+
+  // the band: two rows slide in opposite directions with the scroll
+  const bandST = { trigger: '.band', start: 'top bottom', end: 'bottom top', scrub: 0.5 };
+  gsap.fromTo(bands[0], { xPercent: -4 }, { xPercent: -22, ease: 'none', scrollTrigger: bandST });
+  gsap.fromTo(bands[1], { xPercent: -22 }, { xPercent: -4, ease: 'none', scrollTrigger: { ...bandST } });
+
+  // built together (desktop): the section holds still and the family slides past, sideways
+  mm.add('(min-width: 861px)', () => {
+    const sec = $('.community');
+    const pin = $('.wall-pin');
+    const bar = $('.wall-bar');
+    sec.classList.add('has-track');
+    const dist = () => Math.max(0, wall.scrollWidth - innerWidth);
+    const skew = gsap.quickTo(wall, 'skewX', { duration: 0.6, ease: 'power3' });
+    gsap.to(wall, {
+      x: () => -dist(),
+      ease: 'none',
+      scrollTrigger: {
+        trigger: pin, pin: true, start: 'top top', end: () => `+=${dist()}`, scrub: 0.7, invalidateOnRefresh: true, anticipatePin: 1,
+        onUpdate: (st) => { skew(gsap.utils.clamp(-3, 3, st.getVelocity() / -500)); bar.style.setProperty('--p', st.progress.toFixed(3)); },
+        onToggle: (st) => { if (!st.isActive) skew(0); },
+      },
+    });
+    const settle = () => skew(0);
+    ST.addEventListener('scrollEnd', settle);
+    return () => { ST.removeEventListener('scrollEnd', settle); sec.classList.remove('has-track'); };
+  });
+
+  // the promise: the coin rolls in, the verse lights up word by word as you read
+  gsap.fromTo('.coin', { scale: 0.7, rotate: -16, y: 90 }, { scale: 1, rotate: 0, y: 0, ease: 'none', scrollTrigger: { trigger: '.promise', start: 'top bottom', end: 'center 55%', scrub: true } });
+  gsap.fromTo(Mo.words($('.verse')), { opacity: 0.12 }, { opacity: 1, stagger: 0.15, ease: 'none', scrollTrigger: { trigger: '.promise', start: 'top 70%', end: 'center 50%', scrub: true } });
+
+  ST.refresh();
 })();
